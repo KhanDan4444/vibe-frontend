@@ -1283,6 +1283,24 @@ Filter selected = soft or solid accent (green/teal OK). Sheets radius top 22. Of
 - **Do-not-regress:** Sales stays on the web. Revenue stays license payments on gyms they registered. Admin enroll and public signup stay unassigned.
 - **Follow-ups:** run `npm run db:migrate` in `vibe` before deploying the API. Deploy the API and the web. The phone login block needs a new mobile build. There is no admin reset for a sales password yet.
 
+### 2026-12-09 — Add sales opens the form
+
+- **Asked:** Add sales was not working.
+- **Decided / why:** The dialog was told `isOpen`, but every other dialog in the app listens for `open`. The click updated state and the form never appeared.
+- **Shipped:** web `SalesAccountModal.jsx`.
+- **Styles / customs:** none.
+- **Do-not-regress:** none.
+- **Follow-ups:** needs a web deploy.
+
+### 2026-12-09 — Sales path checked in the browser
+
+- **Asked:** Check the sales feature from add account through gym registration and the admin view.
+- **Decided / why:** The local walk-through worked: admin creates the account, sales signs in, registers a gym with a license payment, and admin sees that gym and the same revenue. The sales enroll screen was saying “Back to gyms” while it returns to the sales home. One gym was reading “1 gyms.”
+- **Shipped:** web `RegisterGymModal.jsx`, `RegisterGym.jsx`, `SalesRegisterGym.jsx`, `AdminSalesDetail.jsx`, en/am/om.
+- **Styles / customs:** none.
+- **Do-not-regress:** none.
+- **Follow-ups:** the dialog fix and these two copy fixes need a web deploy. Production still needs migration `032` on the Railway database if the Sales page shows a load error.
+
 ---
 
 *Append new sessions below. Do not edit older entries except factual typo fixes.*

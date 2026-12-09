@@ -114,6 +114,7 @@ export default function RegisterGymModal({
   saving = false,
   error: externalError,
   variant = 'modal',
+  backLabelKey = 'modals.registerGym.backToGyms',
 }) {
   const { t } = useTranslation();
   const isPage = variant === 'page';
@@ -958,7 +959,7 @@ export default function RegisterGymModal({
               </dl>
               <div className="mt-8 flex w-full flex-col gap-2 sm:flex-row sm:justify-center">
                 <Button type="button" variant="secondary" onClick={onClose} className="w-full sm:w-auto">
-                  {t('modals.registerGym.backToGyms')}
+                  {t(backLabelKey)}
                 </Button>
                 <Button type="button" onClick={startAnother} className="w-full sm:w-auto">
                   {t('modals.registerGym.registerAnother')}
@@ -978,7 +979,7 @@ export default function RegisterGymModal({
           actions={
             <Button type="button" onClick={onClose}>
               <ArrowLeft className="h-4 w-4" />
-              {t('modals.registerGym.backToGyms')}
+              {t(backLabelKey)}
             </Button>
           }
         />

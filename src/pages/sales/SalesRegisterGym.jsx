@@ -7,6 +7,7 @@ export default function SalesRegisterGym() {
       enrollRequest={enrollSalesGym}
       loadPlansRequest={getSalesPlans}
       backTo="/sales"
+      backLabelKey="sales.backToSales"
     />
   );
 }

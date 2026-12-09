@@ -1855,7 +1855,8 @@
     "adminEmptyBody": "Jimiilee akka galmeessan nama gurgurtaa dabali.",
     "adminDetailEmpty": "Namni gurgurtaa kun ammatti jimii hin galmeessine.",
     "backToSales": "Gara gurgurtaatti deebi'i",
-    "detailSubtitle": "Jimiilee {{gyms}} · {{revenue}}"
+    "detailSubtitle_one": "Jimii {{count}} · {{revenue}}",
+    "detailSubtitle_other": "Jimiilee {{count}} · {{revenue}}"
   },
   "flash": {
     "saved": {

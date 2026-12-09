@@ -49,7 +49,7 @@ export default function AdminSalesDetail() {
         subtitle={
           sales
             ? t('sales.detailSubtitle', {
-                gyms: detail.gymCount ?? 0,
+                count: detail.gymCount ?? 0,
                 revenue: formatMoney(Number(detail.revenue || 0)),
               })
             : t('sales.adminSubtitle')

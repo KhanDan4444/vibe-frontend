@@ -46,8 +46,8 @@ export default function SalesAccountModal({ isOpen, onClose, onSubmit, saving = 
   };
 
   return (
-    <ResponsiveModal isOpen={isOpen} onClose={onClose} size="md">
-      <form onSubmit={submit}>
+    <ResponsiveModal open={isOpen} onClose={onClose} size="md" zIndexClass="z-[110]">
+      <form onSubmit={submit} className="flex min-h-0 flex-1 flex-col">
         <div className={modalHeader}>
           <h2 className={modalTitle}>{t('sales.addTitle')}</h2>
         </div>

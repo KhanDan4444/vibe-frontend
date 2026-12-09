@@ -1844,7 +1844,8 @@
     "adminEmptyBody": "ጂሞችን እንዲመዘግቡ የሽያጭ ሰው ይጨምሩ።",
     "adminDetailEmpty": "ይህ የሽያጭ ሰው እስካሁን ጂም አልመዘገበም።",
     "backToSales": "ወደ ሽያጭ ተመለስ",
-    "detailSubtitle": "{{gyms}} ጂሞች · {{revenue}}"
+    "detailSubtitle_one": "{{count}} ጂም · {{revenue}}",
+    "detailSubtitle_other": "{{count}} ጂሞች · {{revenue}}"
   },
   "flash": {
     "saved": {

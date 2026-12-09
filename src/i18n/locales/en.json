@@ -1886,7 +1886,8 @@
     "adminEmptyBody": "Add a sales person so they can register gyms.",
     "adminDetailEmpty": "This sales person has not registered a gym yet.",
     "backToSales": "Back to sales",
-    "detailSubtitle": "{{gyms}} gyms · {{revenue}}"
+    "detailSubtitle_one": "{{count}} gym · {{revenue}}",
+    "detailSubtitle_other": "{{count}} gyms · {{revenue}}"
   },
   "flash": {
     "saved": {
