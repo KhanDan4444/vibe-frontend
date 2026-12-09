@@ -19,6 +19,7 @@
     "ownerMessages": "Owner SMS",
     "smsLog": "SMS log",
     "gyms": "Gyms",
+    "sales": "Sales",
     "saasPlans": "SaaS Plans",
     "payments": "Revenue"
   },
@@ -126,6 +127,7 @@
   },
   "profile": {
     "platformAdmin": "Platform admin",
+    "sales": "Sales",
     "gymOwner": "Gym owner",
     "helpDesk": "Front Desk",
     "frontDesk": "Front Desk",
@@ -1858,6 +1860,34 @@
     "hint": "Contact your platform admin to renew the license. Once renewed, sign in again to reopen the portal.",
     "signOut": "Sign out"
   },
+  "sales": {
+    "dashboardTitle": "Sales",
+    "dashboardSubtitle": "Gyms you registered and the license money they paid Niku.",
+    "registerGym": "Register gym",
+    "gymCount": "Gyms",
+    "revenue": "Revenue",
+    "revenueHint": "License payments, including renewals",
+    "registered": "Registered",
+    "city": "City",
+    "name": "Name",
+    "phone": "Phone",
+    "username": "Username",
+    "confirmPassword": "Confirm password",
+    "addTitle": "Add sales",
+    "saving": "Saving…",
+    "fieldRequired": "This field is required.",
+    "usernameMin": "Username must be at least 3 characters.",
+    "loadFailed": "Could not load sales.",
+    "saveFailed": "Could not save the sales account.",
+    "emptyTitle": "No gyms yet",
+    "emptyBody": "Register a gym to start tracking licenses and revenue.",
+    "adminSubtitle": "Sales people, the gyms they registered, and license revenue.",
+    "adminEmptyTitle": "No sales accounts",
+    "adminEmptyBody": "Add a sales person so they can register gyms.",
+    "adminDetailEmpty": "This sales person has not registered a gym yet.",
+    "backToSales": "Back to sales",
+    "detailSubtitle": "{{gyms}} gyms · {{revenue}}"
+  },
   "flash": {
     "saved": {
       "title": "Saved successfully",
@@ -2058,6 +2088,10 @@
     "gymRegistered": {
       "title": "Gym registered",
       "subtitle": "{{name}} is on the platform — payment skipped for now."
+    },
+    "salesAdded": {
+      "title": "Sales account created",
+      "subtitle": "{{name}} can sign in and register gyms."
     },
     "gymRegisteredWithPayment": {
       "title": "Gym registered",

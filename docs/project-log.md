@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Standing section last updated** | 2026-10-14 (station phone stays trusted) |
+| **Standing section last updated** | 2026-12-09 (Sales role) |
 | **Canonical requirements** | [`SRS.md`](./SRS.md) (v1.2) |
 | **Message copy catalog** | [`MESSAGE_CATALOG.md`](./MESSAGE_CATALOG.md) |
 | **Repos** | `vibe` (API) · `vibe-frontend` (web) · `vibe-mobile` (Expo) |
@@ -63,6 +63,7 @@
 | Revenue custom range | Custom dates sit on one short row: start, to, end. Web: beside the period control, and Export wraps on its own. Phone: first section in Filters. When on, the row matches the other selected filters | 2026-10-13 |
 | Notification inbox | Activity payments do not repeat “Recorded.” Unread Needs attention uses a small dot, not a bar. Icon circles keep their status colors. Show all names activity. On the phone and the web, the activity chevron opens that member’s profile | 2026-10-14 |
 | Enrollment in the message log | The Telegram link welcome counts as Enrollment, including messages already stored. No separate type chip | 2026-10-14 |
+| Sales role | Web login only. Admin creates the account (name, Ethiopian phone, username, password). Sales registers gyms with the same enroll form. The gym stores who registered it. Admin enroll and public signup stay unassigned. Sales sees their gyms and the license money those gyms paid Niku, including renewals. Not the gym’s member payments. No commission percent. The phone app rejects Sales login | 2026-12-09 |
 
 ---
 
@@ -75,7 +76,8 @@
 - Do **not** change FAB bottom/tab clearance when changing `fabSize`.
 - Do **not** invent one-off FAB sizes per screen — use `useResponsiveLayout`.
 - Do **not** add teal glow / heavy glow on auth or sidebar logo.
-- Do **not** put Platform Admin flows into the mobile app.
+- Do **not** put Platform Admin or Sales flows into the mobile app. Sales signs in on the web only.
+- Sales revenue is license money (`SaaSPayments`) on gyms that person registered, including later renewals. Do not count the gym’s member payments, and do not assign admin enrolls or public signups to a sales person.
 - Do **not** collect payment gateway checkout in v1 (manual record only).
 - Do **not** hardcode secrets or commit `.env` credentials.
 - Do **not** rewrite or delete past **Session log** entries.
@@ -188,7 +190,7 @@
 - Gym Branches table: live trainer count sits beside Staff. Former trainers are not included.
 - Team staff list does not show email. Email stays on the add and edit staff form.
 - Trainer member list: each row shows the sum of that member’s trainer-fee payments. Membership payments stay out of that figure. Trainer fee is labeled once, in a right-aligned column. 0 ETB stays quiet. A search field filters the list. When the gym has more than one branch, the branch name appears once at the top left and is not repeated on each member. On the phone, the phone number stays on one line under the name, and the plan is the line under that.
-- Roles: Platform Admin (web only), Gym Owner, Front Desk (legacy Help Desk / Gym Staff).
+- Roles: Platform Admin (web only), Sales (web only), Gym Owner, Front Desk (legacy Help Desk / Gym Staff). Sales registers gyms. Their dashboard is those gyms and the license money paid to Niku. Admin enroll and public signup stay unassigned.
 - License: `active` → `suspended` (read-only) → `expired` (lockout).
 - v1 signup: OTP + city + optional address → **default SaaS plan**, no payment, **no trial**.
 - Admin enroll: same identity fields + plan + optional payment.
@@ -1271,6 +1273,15 @@ Filter selected = soft or solid accent (green/teal OK). Sheets radius top 22. Of
 - **Styles / customs:** Decision index, Do not regress, and Standing product updated.
 - **Do-not-regress:** after the first station code, that same phone checks in with no new code.
 - **Follow-ups:** needs an API deploy. The phone that checked in yesterday should then open to Check in, with no code, as long as it is the same browser.
+
+### 2026-12-09 — Sales accounts register gyms
+
+- **Asked:** Add a Sales role so a hired salesperson can register gyms, see how many they registered and the revenue from those gyms, and so admin can create sales accounts and see the same per person.
+- **Decided / why:** Sales is a web login, same shell as admin. The enroll form stays the one admin already uses. Each gym remembers who registered it. Admin enroll and public signup stay unassigned. Revenue is the license money those gyms paid Niku, including later renewals, not the gym’s own member payments. No commission percent yet. The phone app rejects Sales the same way it rejects Platform Admin.
+- **Shipped:** `vibe` migration `032_sales_role.sql` (not applied), `enrollPlatformGym.js`, `salesStats.js`, `routes/adminSales.js`, `routes/sales.js`; web admin Sales list and detail, sales dashboard and register gym, en/am/om; mobile login and saved-session block.
+- **Styles / customs:** Decision index, Do not regress, and Standing product updated. Admin nav item Sales sits after Gyms. Sales home uses the same metric cards and data table as admin.
+- **Do-not-regress:** Sales stays on the web. Revenue stays license payments on gyms they registered. Admin enroll and public signup stay unassigned.
+- **Follow-ups:** run `npm run db:migrate` in `vibe` before deploying the API. Deploy the API and the web. The phone login block needs a new mobile build. There is no admin reset for a sales password yet.
 
 ---
 

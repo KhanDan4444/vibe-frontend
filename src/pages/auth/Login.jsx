@@ -5,7 +5,7 @@ import { Eye, EyeOff, Lock, User } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { getRememberMePreference } from '../../utils/authStorage';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
-import { isPlatformAdmin, hasGymPortalAccess } from '../../utils/roles';
+import { isPlatformAdmin, isSales, hasGymPortalAccess } from '../../utils/roles';
 import AuthScreen from '../../components/auth/AuthScreen';
 import AuthCtaButton from '../../components/auth/AuthCtaButton';
 import LoginBrandPanel from '../../components/auth/LoginBrandPanel';
@@ -90,6 +90,8 @@ export default function Login() {
 
       if (isPlatformAdmin(profile?.role)) {
         navigate('/admin/dashboard', { replace: true });
+      } else if (isSales(profile?.role)) {
+        navigate('/sales', { replace: true });
       } else if (hasGymPortalAccess(profile?.role)) {
         navigate('/dashboard', { replace: true });
       } else {

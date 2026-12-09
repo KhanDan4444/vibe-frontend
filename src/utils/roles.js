@@ -1,6 +1,7 @@
 /** Canonical user roles (must match backend schema seed values). */
 export const ROLES = {
   PLATFORM_ADMIN: 'Platform Admin',
+  SALES: 'Sales',
   GYM_OWNER: 'Gym Owner',
 };
 
@@ -11,6 +12,10 @@ import { isStaffRole } from './staffRoles';
 /** @param {string | undefined} role */
 export function isPlatformAdmin(role) {
   return role === ROLES.PLATFORM_ADMIN || role === 'Admin';
+}
+
+export function isSales(role) {
+  return role === ROLES.SALES;
 }
 
 /** @param {string | undefined} role */

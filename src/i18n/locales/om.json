@@ -19,6 +19,7 @@
     "ownerMessages": "Ergaa Abbaa jimii",
     "smsLog": "Galmee SMS",
     "gyms": "Koollaagguu Jimiilee",
+    "sales": "Gurgurtaa",
     "saasPlans": "Kaffaltii SaaS",
     "payments": "Galii"
   },
@@ -126,6 +127,7 @@
   },
   "profile": {
     "platformAdmin": "Bulchaa Platformii",
+    "sales": "Gurgurtaa",
     "gymOwner": "Abbaa jimii",
     "helpDesk": "Deskii Fuulduraa",
     "frontDesk": "Deskii Fuulduraa",
@@ -1827,6 +1829,34 @@
     "hint": "Eeyyama haaromsuuf bulchaa plaatfoormii kee qunnami. Erga haaromfamee booda deebitee seentee portalli banami.",
     "signOut": "Bahi"
   },
+  "sales": {
+    "dashboardTitle": "Gurgurtaa",
+    "dashboardSubtitle": "Jimiilee ati galmeessite fi maallaqa heyyama Niku kaffalan.",
+    "registerGym": "Jimii galmeessi",
+    "gymCount": "Jimiilee",
+    "revenue": "Galii",
+    "revenueHint": "Kaffaltii heyyamaa, haaromsa dabalatee",
+    "registered": "Guyyaa galmee",
+    "city": "Magaalaa",
+    "name": "Maqaa",
+    "phone": "Bilbila",
+    "username": "Maqaa fayyadamaa",
+    "confirmPassword": "Jecha iccitii mirkaneessi",
+    "addTitle": "Gurgurtaa dabaluu",
+    "saving": "Olkaa'aa jira…",
+    "fieldRequired": "Dirreen kun barbaachisaadha.",
+    "usernameMin": "Maqaan fayyadamaa yoo xiqqaate arfii 3 ta'uu qaba.",
+    "loadFailed": "Gurgurtaa fe'uu hin dandeenye.",
+    "saveFailed": "Akkaawuntii gurgurtaa olkaa'uu hin dandeenye.",
+    "emptyTitle": "Ammatti jimii hin jiru",
+    "emptyBody": "Heyyamaa fi galii hordofuf jimii galmeessi.",
+    "adminSubtitle": "Namoota gurgurtaa, jimiilee isaan galmeessan, fi galii heyyamaa.",
+    "adminEmptyTitle": "Akkaawuntii gurgurtaa hin jiru",
+    "adminEmptyBody": "Jimiilee akka galmeessan nama gurgurtaa dabali.",
+    "adminDetailEmpty": "Namni gurgurtaa kun ammatti jimii hin galmeessine.",
+    "backToSales": "Gara gurgurtaatti deebi'i",
+    "detailSubtitle": "Jimiilee {{gyms}} · {{revenue}}"
+  },
   "flash": {
     "saved": {
       "title": "Milkaa'inaan olkaa'ameera",
@@ -1975,6 +2005,10 @@
     "gymRegistered": {
       "title": "Jimii galmaa'eera",
       "subtitle": "{{name}} waltajjii irratti jira — kaffaltiin ammaaf dhiifameera."
+    },
+    "salesAdded": {
+      "title": "Akkaawuntiin gurgurtaa uumameera",
+      "subtitle": "{{name}} seenee jimiilee galmeessuu danda'a."
     },
     "gymRegisteredWithPayment": {
       "title": "Jimii galmaa'eera",

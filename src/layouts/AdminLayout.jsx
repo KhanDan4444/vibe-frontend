@@ -7,6 +7,7 @@ import {
   FileBarChart,
   LayoutDashboard,
   Menu,
+  Users,
   MessageSquare,
   X,
 } from 'lucide-react';
@@ -171,6 +172,7 @@ export default function AdminLayout() {
         labelKey: 'nav.gyms',
         badge: gymAttentionCount > 0 ? { count: gymAttentionCount, tone: 'rose' } : null,
       },
+      { section: 'sales', to: ADMIN_SECTION_PATH.sales, icon: Users, labelKey: 'nav.sales' },
       { section: 'plans', to: ADMIN_SECTION_PATH.plans, icon: CreditCard, labelKey: 'nav.saasPlans' },
       {
         section: 'payments',

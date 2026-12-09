@@ -14,7 +14,11 @@ import { mutationErrorState } from '../../utils/validation';
 /**
  * Full-page admin register-gym flow — stepped form matching owner member enroll.
  */
-export default function RegisterGym() {
+export default function RegisterGym({
+  enrollRequest = enrollGym,
+  loadPlansRequest = getSaasPlans,
+  backTo = ADMIN_SECTION_PATH.gyms,
+}) {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const { apiFetch } = useAuth();
@@ -25,12 +29,12 @@ export default function RegisterGym() {
   const [error, setError] = useState('');
   const [loadingPlans, setLoadingPlans] = useState(true);
 
-  const goBack = () => navigate(ADMIN_SECTION_PATH.gyms);
+  const goBack = () => navigate(backTo);
 
   const loadPlans = useCallback(async () => {
     setLoadingPlans(true);
     try {
-      const res = await getSaasPlans(apiFetch);
+      const res = await loadPlansRequest(apiFetch);
       const data = await parseApiResponse(res);
       if (!res.ok) throw new Error(data.error || 'Failed to load plans');
       setSaasPlans(Array.isArray(data) ? data : data.plans || []);
@@ -40,7 +44,7 @@ export default function RegisterGym() {
     } finally {
       setLoadingPlans(false);
     }
-  }, [apiFetch]);
+  }, [apiFetch, loadPlansRequest]);
 
   useEffect(() => {
     void loadPlans();
@@ -77,7 +81,7 @@ export default function RegisterGym() {
         }
       }
 
-      const res = await enrollGym(apiFetch, payload);
+      const res = await enrollRequest(apiFetch, payload);
       const resData = await parseApiResponse(res);
       if (!res.ok) throw new Error(resData.error || 'Failed to register gym');
 

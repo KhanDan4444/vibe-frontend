@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
 import { useGym } from '../context/GymContext';
 import { usePreferences } from '../context/PreferencesContext';
-import { isGymOwner, isGymStaff, isPlatformAdmin } from '../utils/roles';
+import { isGymOwner, isGymStaff, isPlatformAdmin, isSales } from '../utils/roles';
 import { ProfilePanel, PasswordPanel } from './account/AccountPanels';
 import { useFlash } from '../context/FlashContext';
 import { menuSurface } from '../utils/surfaceClasses';
@@ -14,6 +14,7 @@ import { User, KeyRound, LogOut, ChevronDown, Sun, Moon } from 'lucide-react';
 
 function roleSubtitle(role, t) {
   if (isPlatformAdmin(role)) return t('profile.platformAdmin');
+  if (isSales(role)) return t('profile.sales');
   if (isGymOwner(role)) return t('profile.gymOwner');
   if (isGymStaff(role)) return t('profile.frontDesk');
   return t('profile.account');

@@ -7,7 +7,7 @@ import { FlashProvider } from './context/FlashContext';
 import { GymProvider } from './context/GymContext';
 import { OfflineProvider } from './offline/OfflineContext';
 import { lazyWithRetry } from './utils/lazyWithRetry';
-import { isPlatformAdmin, isGymOwner, hasGymPortalAccess } from './utils/roles';
+import { isPlatformAdmin, isSales, isGymOwner, hasGymPortalAccess } from './utils/roles';
 
 const Login = lazyWithRetry(() => import('./pages/auth/Login'));
 const ForgotPassword = lazyWithRetry(() => import('./pages/auth/ForgotPassword'));
@@ -34,6 +34,11 @@ const AdminSaasPlans = lazyWithRetry(() => import('./pages/admin/AdminSaasPlans'
 const AdminPayments = lazyWithRetry(() => import('./pages/admin/AdminPayments'));
 const AdminReports = lazyWithRetry(() => import('./pages/admin/AdminReports'));
 const AdminGymMessages = lazyWithRetry(() => import('./pages/admin/AdminGymMessages'));
+const AdminSales = lazyWithRetry(() => import('./pages/admin/AdminSales'));
+const AdminSalesDetail = lazyWithRetry(() => import('./pages/admin/AdminSalesDetail'));
+const SalesLayout = lazyWithRetry(() => import('./layouts/SalesLayout'));
+const SalesDashboard = lazyWithRetry(() => import('./pages/sales/SalesDashboard'));
+const SalesRegisterGym = lazyWithRetry(() => import('./pages/sales/SalesRegisterGym'));
 
 function RouteFallback() {
   return (
@@ -43,7 +48,14 @@ function RouteFallback() {
   );
 }
 
-function ProtectedRoute({ children, requirePlatformAdmin, requireGymPortal, requireGymOwner }) {
+function homeFor(role) {
+  if (isPlatformAdmin(role)) return '/admin/dashboard';
+  if (isSales(role)) return '/sales';
+  if (hasGymPortalAccess(role)) return '/dashboard';
+  return '/login';
+}
+
+function ProtectedRoute({ children, requirePlatformAdmin, requireGymPortal, requireGymOwner, requireSales }) {
   const { user, loading } = useAuth();
 
   if (loading) {
@@ -55,11 +67,15 @@ function ProtectedRoute({ children, requirePlatformAdmin, requireGymPortal, requ
   }
 
   if (requirePlatformAdmin && !isPlatformAdmin(user.role)) {
-    return <Navigate to="/login" replace />;
+    return <Navigate to={homeFor(user.role)} replace />;
+  }
+
+  if (requireSales && !isSales(user.role)) {
+    return <Navigate to={homeFor(user.role)} replace />;
   }
 
   if (requireGymPortal && !hasGymPortalAccess(user.role)) {
-    return <Navigate to="/login" replace />;
+    return <Navigate to={homeFor(user.role)} replace />;
   }
 
   if (requireGymOwner && !isGymOwner(user.role)) {
@@ -80,6 +96,10 @@ function RootRedirect() {
 
   if (isPlatformAdmin(user.role)) {
     return <Navigate to="/admin/dashboard" replace />;
+  }
+
+  if (isSales(user.role)) {
+    return <Navigate to="/sales" replace />;
   }
 
   if (hasGymPortalAccess(user.role)) {
@@ -170,6 +190,18 @@ export default function App() {
               </Route>
 
               <Route
+                path="/sales"
+                element={
+                  <ProtectedRoute requireSales>
+                    <SalesLayout />
+                  </ProtectedRoute>
+                }
+              >
+                <Route index element={<SalesDashboard />} />
+                <Route path="register" element={<SalesRegisterGym />} />
+              </Route>
+
+              <Route
                 path="/admin"
                 element={
                   <ProtectedRoute requirePlatformAdmin>
@@ -181,6 +213,8 @@ export default function App() {
                 <Route path="dashboard" element={<AdminDashboard />} />
                 <Route path="gyms" element={<AdminDashboard />} />
                 <Route path="gyms/register" element={<AdminRegisterGym />} />
+                <Route path="sales" element={<AdminSales />} />
+                <Route path="sales/:id" element={<AdminSalesDetail />} />
                 <Route path="plans" element={<AdminSaasPlans />} />
                 <Route path="revenue" element={<AdminPayments />} />
                 <Route path="reports" element={<AdminReports />} />

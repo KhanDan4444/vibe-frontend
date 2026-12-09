@@ -10,11 +10,13 @@ export const ADMIN_SECTION_PATH = {
   payments: '/admin/revenue',
   reports: '/admin/reports',
   messages: '/admin/messages',
+  sales: '/admin/sales',
 };
 
 /** Map pathname to internal admin section id. */
 export function adminPathToSection(pathname) {
   if (pathname === '/admin' || pathname === '/admin/') return 'dashboard';
+  if (pathname.startsWith('/admin/sales')) return 'sales';
   if (pathname.startsWith('/admin/gyms')) return 'gyms';
   if (pathname.startsWith('/admin/plans')) return 'plans';
   if (pathname.startsWith('/admin/revenue')) return 'payments';

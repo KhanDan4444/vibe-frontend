@@ -1107,6 +1107,7 @@
     "branches": "ቅርንጫፎች",
     "dashboard": "ዳሽቦርድ",
     "gyms": "የጂም ዝርዝር",
+    "sales": "ሽያጭ",
     "members": "አባላት",
     "checkIn": "መግቢያ ምዝገባ",
     "payments": "ገቢ",
@@ -1746,6 +1747,7 @@
     "logout": "ውጣ",
     "planBadgeFreeTrial": "ነፃ ሙከራ",
     "platformAdmin": "የመድረክ አስተዳዳሪ",
+    "sales": "ሽያጭ",
     "themeDark": "ጨለማ",
     "themeLight": "ብርሃን",
     "switchToLight": "ወደ ብርሃን ቀይር",
@@ -1815,6 +1817,34 @@
     "target": "ግብ",
     "when": "መቼ",
     "who": "ማን"
+  },
+  "sales": {
+    "dashboardTitle": "ሽያጭ",
+    "dashboardSubtitle": "የመዘገቧቸው ጂሞች እና ለንቁ የከፈሉት የፍቃድ ገንዘብ።",
+    "registerGym": "ጂም መዝግብ",
+    "gymCount": "ጂሞች",
+    "revenue": "ገቢ",
+    "revenueHint": "የፍቃድ ክፍያዎች፣ እድሳትን ጨምሮ",
+    "registered": "የተመዘገበበት",
+    "city": "ከተማ",
+    "name": "ስም",
+    "phone": "ስልክ",
+    "username": "የተጠቃሚ ስም",
+    "confirmPassword": "የይለፍ ቃል ያረጋግጡ",
+    "addTitle": "ሽያጭ ጨምር",
+    "saving": "በመቀመጥ ላይ…",
+    "fieldRequired": "ይህ መስክ ያስፈልጋል።",
+    "usernameMin": "የተጠቃሚ ስም ቢያንስ 3 ፊደላት ይሁን።",
+    "loadFailed": "ሽያጭ መጫን አልተቻለም።",
+    "saveFailed": "የሽያጭ መለያ መቀመጥ አልተቻለም።",
+    "emptyTitle": "እስካሁን ጂም የለም",
+    "emptyBody": "ፍቃድ እና ገቢ ለመከታተል ጂም ይመዝግቡ።",
+    "adminSubtitle": "የሽያጭ ሰዎች፣ የመዘገቧቸው ጂሞች እና የፍቃድ ገቢ።",
+    "adminEmptyTitle": "የሽያጭ መለያ የለም",
+    "adminEmptyBody": "ጂሞችን እንዲመዘግቡ የሽያጭ ሰው ይጨምሩ።",
+    "adminDetailEmpty": "ይህ የሽያጭ ሰው እስካሁን ጂም አልመዘገበም።",
+    "backToSales": "ወደ ሽያጭ ተመለስ",
+    "detailSubtitle": "{{gyms}} ጂሞች · {{revenue}}"
   },
   "flash": {
     "saved": {
@@ -1964,6 +1994,10 @@
     "gymRegistered": {
       "title": "ጂም ተመዝግቧል",
       "subtitle": "{{name}} ተመዝግቧል — ክፍያ ለአሁን ተዘግዷል።"
+    },
+    "salesAdded": {
+      "title": "የሽያጭ መለያ ተፈጥሯል",
+      "subtitle": "{{name}} ገብቶ ጂሞችን መመዝገብ ይችላል።"
     },
     "gymRegisteredWithPayment": {
       "title": "ጂም ተመዝግቧል",
