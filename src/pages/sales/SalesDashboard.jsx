@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Building2, DollarSign } from 'lucide-react';
+import { Banknote, Building2, DollarSign, Wallet } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../context/AuthContext';
 import { getSalesSummary } from '../../services/salesService';
@@ -13,6 +13,23 @@ import Button from '../../components/ui/Button';
 import EmptyState from '../../components/EmptyState';
 import ErrorRetryBanner from '../../components/ErrorRetryBanner';
 import SalesGymTable from '../../components/SalesGymTable';
+
+function rateHint(summary, t, kind) {
+  if (summary?.commissionPercent == null || summary?.monthlyCommissionPercent == null) {
+    return t('sales.commissionUnset');
+  }
+  if (kind === 'month') {
+    return t('sales.monthHint', {
+      first: formatMoney(Number(summary.firstCommissionThisMonth || 0)),
+      monthly: formatMoney(Number(summary.monthlyCommissionThisMonth || 0)),
+    });
+  }
+  const monthly = kind === 'monthly';
+  return t(monthly ? 'sales.monthlyHint' : 'sales.firstHint', {
+    percent: Number(monthly ? summary.monthlyCommissionPercent : summary.commissionPercent),
+    amount: formatMoney(Number(monthly ? summary.laterPayment : summary.firstPayment) || 0),
+  });
+}
 
 export default function SalesDashboard() {
   const { t } = useTranslation();
@@ -55,7 +72,7 @@ export default function SalesDashboard() {
         }
       />
       <ErrorRetryBanner message={error} onRetry={load} />
-      <div className="mb-6 grid grid-cols-2 gap-3 sm:gap-4">
+      <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4 sm:gap-4">
         <MetricCard
           variant="emphasis"
           label={t('sales.gymCount')}
@@ -65,10 +82,26 @@ export default function SalesDashboard() {
         />
         <MetricCard
           variant="emphasis"
-          label={t('sales.revenue')}
-          value={loading ? '—' : formatMoney(Number(summary?.revenue || 0))}
-          hint={t('sales.revenueHint')}
+          label={t('sales.firstPayment')}
+          value={loading ? '—' : formatMoney(Number(summary?.firstCommission || 0))}
+          hint={rateHint(summary, t, 'first')}
           icon={DollarSign}
+          color="brand"
+        />
+        <MetricCard
+          variant="emphasis"
+          label={t('sales.monthly')}
+          value={loading ? '—' : formatMoney(Number(summary?.monthlyCommission || 0))}
+          hint={rateHint(summary, t, 'monthly')}
+          icon={Banknote}
+          color="brand"
+        />
+        <MetricCard
+          variant="emphasis"
+          label={t('sales.thisMonth')}
+          value={loading ? '—' : formatMoney(Number(summary?.commissionThisMonth || 0))}
+          hint={rateHint(summary, t, 'month')}
+          icon={Wallet}
           color="brand"
         />
       </div>

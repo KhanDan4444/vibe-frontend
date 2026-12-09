@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import ResponsiveModal from './ResponsiveModal';
 import Button from './ui/Button';
@@ -14,12 +14,15 @@ import {
   fieldErrorMessage,
   inputClass,
   isValidEthiopianPhone,
+  parseCommissionPercent,
 } from '../utils/validation';
 
 export default function SalesAccountModal({ isOpen, onClose, onSubmit, saving = false, error = '' }) {
   const { t } = useTranslation();
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
+  const [commission, setCommission] = useState('');
+  const [monthly, setMonthly] = useState('');
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -27,11 +30,27 @@ export default function SalesAccountModal({ isOpen, onClose, onSubmit, saving = 
   const lengthOk = password.length >= MIN_PASSWORD_LENGTH;
   const matchOk = Boolean(password) && password === confirmPassword;
 
+  useEffect(() => {
+    if (!isOpen) return;
+    setName('');
+    setPhone('');
+    setCommission('');
+    setMonthly('');
+    setUsername('');
+    setPassword('');
+    setConfirmPassword('');
+    setFieldErrors({});
+  }, [isOpen]);
+
   const submit = (e) => {
     e.preventDefault();
     const next = {};
+    const commissionPercent = parseCommissionPercent(commission);
+    const monthlyPercent = parseCommissionPercent(monthly);
     if (!name.trim()) next.name = t('sales.fieldRequired');
     if (!isValidEthiopianPhone(phone)) next.phone = t('validation.phoneInvalid');
+    if (Number.isNaN(commissionPercent)) next.commission = t('sales.commissionInvalid');
+    if (Number.isNaN(monthlyPercent)) next.monthly = t('sales.commissionInvalid');
     if (username.trim().length < 3) next.username = t('sales.usernameMin');
     if (!lengthOk) next.password = t('account.passwordMin8');
     if (!matchOk) next.confirmPassword = t('account.passwordMismatch');
@@ -42,6 +61,8 @@ export default function SalesAccountModal({ isOpen, onClose, onSubmit, saving = 
       phone,
       username: username.trim().toLowerCase(),
       password,
+      commission_percent: commissionPercent,
+      monthly_commission_percent: monthlyPercent,
     });
   };
 
@@ -78,6 +99,42 @@ export default function SalesAccountModal({ isOpen, onClose, onSubmit, saving = 
               error={Boolean(fieldErrors.phone)}
             />
             <FieldError message={fieldErrorMessage(fieldErrors, 'phone')} />
+          </div>
+          <div>
+            <label htmlFor="sales-commission" className="form-label">
+              {t('sales.firstPayment')}
+              <RequiredMark />
+            </label>
+            <div className="relative">
+              <input
+                id="sales-commission"
+                inputMode="decimal"
+                value={commission}
+                onChange={(e) => setCommission(e.target.value)}
+                className={`${inputClass(FORM_INPUT_CLASS, fieldErrors, 'commission')} pr-8`}
+              />
+              <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-sm text-app-muted">%</span>
+            </div>
+            <p className="mt-1 text-xs text-app-muted">{t('sales.firstHelp')}</p>
+            <FieldError message={fieldErrorMessage(fieldErrors, 'commission')} />
+          </div>
+          <div>
+            <label htmlFor="sales-monthly" className="form-label">
+              {t('sales.monthly')}
+              <RequiredMark />
+            </label>
+            <div className="relative">
+              <input
+                id="sales-monthly"
+                inputMode="decimal"
+                value={monthly}
+                onChange={(e) => setMonthly(e.target.value)}
+                className={`${inputClass(FORM_INPUT_CLASS, fieldErrors, 'monthly')} pr-8`}
+              />
+              <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-sm text-app-muted">%</span>
+            </div>
+            <p className="mt-1 text-xs text-app-muted">{t('sales.monthlyHelp')}</p>
+            <FieldError message={fieldErrorMessage(fieldErrors, 'monthly')} />
           </div>
           <div>
             <label htmlFor="sales-username" className="form-label">

@@ -11,6 +11,7 @@ export {
 export { validateRequiredName, MAX_NAME_LENGTH } from './names';
 export {
   parseMoneyAmount,
+  parseCommissionPercent,
   isPositiveMoneyAmount,
   isNonNegativeMoneyAmount,
   MAX_MONEY_AMOUNT,

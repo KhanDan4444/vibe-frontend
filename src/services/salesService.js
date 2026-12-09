@@ -17,3 +17,12 @@ export const createAdminSales = (apiFetch, payload) =>
   });
 
 export const getAdminSalesDetail = (apiFetch, id) => apiFetch(`/admin/sales/${id}`);
+
+export const updateAdminSalesCommission = (apiFetch, id, commissionPercent, monthlyPercent) =>
+  apiFetch(`/admin/sales/${id}`, {
+    method: 'PATCH',
+    body: JSON.stringify({
+      commission_percent: commissionPercent,
+      monthly_commission_percent: monthlyPercent,
+    }),
+  });

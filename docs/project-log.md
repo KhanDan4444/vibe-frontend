@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Standing section last updated** | 2026-12-09 (Sales role) |
+| **Standing section last updated** | 2026-12-09 (Sales first and monthly) |
 | **Canonical requirements** | [`SRS.md`](./SRS.md) (v1.2) |
 | **Message copy catalog** | [`MESSAGE_CATALOG.md`](./MESSAGE_CATALOG.md) |
 | **Repos** | `vibe` (API) · `vibe-frontend` (web) · `vibe-mobile` (Expo) |
@@ -63,7 +63,8 @@
 | Revenue custom range | Custom dates sit on one short row: start, to, end. Web: beside the period control, and Export wraps on its own. Phone: first section in Filters. When on, the row matches the other selected filters | 2026-10-13 |
 | Notification inbox | Activity payments do not repeat “Recorded.” Unread Needs attention uses a small dot, not a bar. Icon circles keep their status colors. Show all names activity. On the phone and the web, the activity chevron opens that member’s profile | 2026-10-14 |
 | Enrollment in the message log | The Telegram link welcome counts as Enrollment, including messages already stored. No separate type chip | 2026-10-14 |
-| Sales role | Web login only. Admin creates the account (name, Ethiopian phone, username, password). Sales registers gyms with the same enroll form. The gym stores who registered it. Admin enroll and public signup stay unassigned. Sales sees their gyms and the license money those gyms paid Niku, including renewals. Not the gym’s member payments. No commission percent. The phone app rejects Sales login | 2026-12-09 |
+| Sales role | Web login only. Admin creates the account (name, Ethiopian phone, username, password, first-payment percent, monthly percent). Sales registers gyms with the same enroll form. The gym stores who registered it. Admin enroll and public signup stay unassigned. The first license payment on that gym uses the larger percent. Every later license payment uses the smaller percent, while the gym stays. Not the gym’s member payments. The phone app rejects Sales login | 2026-12-09 |
+| Sales home | Each gym shows the owner, phone, license end, the first license payment, the first-payment cut, and the monthly cut. Groups match admin: trial, active, due soon (3 days), expired or suspended. This month is both cuts on payments dated this month. Search matches gym, city, or owner | 2026-12-09 |
 
 ---
 
@@ -77,7 +78,8 @@
 - Do **not** invent one-off FAB sizes per screen — use `useResponsiveLayout`.
 - Do **not** add teal glow / heavy glow on auth or sidebar logo.
 - Do **not** put Platform Admin or Sales flows into the mobile app. Sales signs in on the web only.
-- Sales revenue is license money (`SaaSPayments`) on gyms that person registered, including later renewals. Do not count the gym’s member payments, and do not assign admin enrolls or public signups to a sales person.
+- Sales commission is two rates the admin set. The first license payment on a gym they registered uses the first-payment percent. Every later license payment uses the monthly percent, while that gym is not deleted. Do not count the gym’s member payments, and do not assign admin enrolls or public signups to a sales person.
+- The sales home shows owner, phone, license end, the first license payment, the first-payment cut, the monthly cut, and the groups trial, active, due soon, and expired. This month is both cuts on payments dated this month. Search matches gym, city, or owner. Do not open members or member payments from that list.
 - Do **not** collect payment gateway checkout in v1 (manual record only).
 - Do **not** hardcode secrets or commit `.env` credentials.
 - Do **not** rewrite or delete past **Session log** entries.
@@ -190,7 +192,7 @@
 - Gym Branches table: live trainer count sits beside Staff. Former trainers are not included.
 - Team staff list does not show email. Email stays on the add and edit staff form.
 - Trainer member list: each row shows the sum of that member’s trainer-fee payments. Membership payments stay out of that figure. Trainer fee is labeled once, in a right-aligned column. 0 ETB stays quiet. A search field filters the list. When the gym has more than one branch, the branch name appears once at the top left and is not repeated on each member. On the phone, the phone number stays on one line under the name, and the plan is the line under that.
-- Roles: Platform Admin (web only), Sales (web only), Gym Owner, Front Desk (legacy Help Desk / Gym Staff). Sales registers gyms. Their dashboard is those gyms and the license money paid to Niku. Admin enroll and public signup stay unassigned.
+- Roles: Platform Admin (web only), Sales (web only), Gym Owner, Front Desk (legacy Help Desk / Gym Staff). Sales registers gyms. Admin sets a first-payment percent and a smaller monthly percent. Their dashboard is those gyms, the owner phone, the license end, the cut of the first license payment, and the cut of later license payments while the gym stays. Admin enroll and public signup stay unassigned.
 - License: `active` → `suspended` (read-only) → `expired` (lockout).
 - v1 signup: OTP + city + optional address → **default SaaS plan**, no payment, **no trial**.
 - Admin enroll: same identity fields + plan + optional payment.
@@ -1300,6 +1302,42 @@ Filter selected = soft or solid accent (green/teal OK). Sheets radius top 22. Of
 - **Styles / customs:** none.
 - **Do-not-regress:** none.
 - **Follow-ups:** the dialog fix and these two copy fixes need a web deploy. Production still needs migration `032` on the Railway database if the Sales page shows a load error.
+
+### 2026-12-09 — Sales home shows who to call and this month
+
+- **Asked:** Add the sales-home pieces that belong there: license end, owner and phone, the gym groups, this month’s license money, and search.
+- **Decided / why:** A sales person follows up by phone and by when the license ends. The groups match the admin gym list: trial, active, due soon within 3 days, and expired or suspended. This month is license payments dated this month. The lifetime total stays. Search matches the gym, the city, or the owner. Members and member payments stay off this page.
+- **Shipped:** `vibe/utils/salesStats.js`; web `SalesGymTable.jsx`, `SalesDashboard.jsx`, `AdminSalesDetail.jsx`, en/am/om.
+- **Styles / customs:** Decision index, Do not regress, and Standing product updated. Chips and search match the admin gym list.
+- **Do-not-regress:** sales home groups, license end, owner phone, this month, and search stay as decided. No member list on that page.
+- **Follow-ups:** needs an API deploy and a web deploy.
+
+### 2026-12-09 — Sales revenue is the registration payment
+
+- **Asked:** Sales revenue should be based on the sales that person made.
+- **Decided / why:** The number was every license payment on gyms they registered, including renewals an admin records later. A sales person’s revenue is the payment saved when they registered the gym. A later renewal stays on the gym and off their total. This month is those registration payments dated this month. Member payments stay out.
+- **Shipped:** `vibe/utils/salesStats.js`; web en/am/om sales hints.
+- **Styles / customs:** Decision index, Do not regress, and Standing product updated.
+- **Do-not-regress:** sales revenue stays the registration payment only.
+- **Follow-ups:** needs an API deploy and a web deploy.
+
+### 2026-12-09 — Sales commission percent
+
+- **Asked:** The admin sets a commission percent when registering a sales person, and that person’s money is that percent of their sales.
+- **Decided / why:** The percent is stored on the sales account and is required on Add sales. Commission is that percent of the registration payment only. A later renewal stays off it. The sales home and the admin detail show the commission, with this month beside it. Each gym row still shows the registration payment and the commission on that payment. Admin can change the percent on that person’s page. Accounts created before this have no rate until it is set.
+- **Shipped:** `vibe` migration `033_sales_commission.sql`, `salesStats.js`, `routes/adminSales.js`; web add-sales form, admin list and detail, sales home, en/am/om.
+- **Styles / customs:** Decision index, Do not regress, and Standing product updated.
+- **Do-not-regress:** commission stays a percent of the registration payment. Renewals and member payments stay out.
+- **Follow-ups:** run `npm run db:migrate` in `vibe` before deploying the API. Needs an API deploy and a web deploy.
+
+### 2026-12-09 — First payment and monthly commission
+
+- **Asked:** A sales person gets a large share of the first license payment, such as half or a third, then a smaller percent of later payments for as long as the gym stays.
+- **Decided / why:** The admin sets both percents on the sales account. The earliest license payment on a gym they registered uses the first percent. Every payment after that uses the monthly percent. A deleted gym drops out. Member payments stay out. This month counts both kinds of payment when they are dated this month.
+- **Shipped:** `vibe` migration `034_sales_monthly_commission.sql`, `salesStats.js`, `routes/adminSales.js`; web add-sales form, admin list and detail, sales home, en/am/om.
+- **Styles / customs:** Decision index, Do not regress, and Standing product updated.
+- **Do-not-regress:** the first license payment and later license payments use different percents. Member payments stay out.
+- **Follow-ups:** run `npm run db:migrate` in `vibe` before deploying the API. Needs an API deploy and a web deploy.
 
 ---
 

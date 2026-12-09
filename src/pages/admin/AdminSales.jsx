@@ -83,14 +83,15 @@ export default function AdminSales() {
           />
         ) : (
           <div className="overflow-x-auto">
-            <table className="admin-data-table min-w-[640px]">
+            <table className="admin-data-table min-w-[860px]">
               <thead>
                 <tr>
                   <th>{t('sales.name')}</th>
                   <th>{t('sales.phone')}</th>
                   <th>{t('sales.username')}</th>
                   <th className="text-right">{t('sales.gymCount')}</th>
-                  <th className="text-right">{t('sales.revenue')}</th>
+                  <th className="text-right">{t('sales.rate')}</th>
+                  <th className="text-right">{t('sales.commission')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -104,7 +105,15 @@ export default function AdminSales() {
                     <td>{row.phone || '—'}</td>
                     <td>{row.username}</td>
                     <td className="text-right tabular-nums">{row.gym_count}</td>
-                    <td className="text-right tabular-nums">{formatMoney(Number(row.revenue || 0))}</td>
+                    <td className="text-right tabular-nums">
+                      <div>{row.commission_percent == null ? '—' : `${Number(row.commission_percent)}%`}</div>
+                      <div className="text-xs text-app-muted">
+                        {row.monthly_commission_percent == null
+                          ? '—'
+                          : `${Number(row.monthly_commission_percent)}% ${t('sales.monthly')}`}
+                      </div>
+                    </td>
+                    <td className="text-right tabular-nums">{formatMoney(Number(row.commission || 0))}</td>
                   </tr>
                 ))}
               </tbody>
