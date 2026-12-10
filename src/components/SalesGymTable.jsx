@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatMoney } from '../utils/formatMoney';
 import { formatDisplayDate } from '../utils/date';
@@ -17,6 +17,7 @@ export default function SalesGymTable({ gyms }) {
   const { t } = useTranslation();
   const [query, setQuery] = useState('');
   const [bucket, setBucket] = useState('all');
+  const [pickedBucket, setPickedBucket] = useState(false);
 
   const counts = useMemo(() => {
     const next = { trial: 0, active: 0, dueSoon: 0, expired: 0 };
@@ -28,6 +29,12 @@ export default function SalesGymTable({ gyms }) {
     }
     return next;
   }, [gyms]);
+
+  useEffect(() => {
+    if (pickedBucket || counts.dueSoon === 0) return;
+    setBucket('due_soon');
+    setPickedBucket(true);
+  }, [counts.dueSoon, pickedBucket]);
 
   const visible = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -69,7 +76,7 @@ export default function SalesGymTable({ gyms }) {
           />
           <FilterChip
             variant="due_soon"
-            label={t('filters.dueSoon')}
+            label={t('sales.dueSoonDays')}
             count={counts.dueSoon}
             active={bucket === 'due_soon'}
             onClick={() => setBucket('due_soon')}
@@ -89,7 +96,9 @@ export default function SalesGymTable({ gyms }) {
         />
       </div>
       {visible.length === 0 ? (
-        <p className="p-6 text-sm text-app-muted">{t('sales.noMatch')}</p>
+        <p className="p-6 text-sm text-app-muted">
+          {query.trim() ? t('sales.noMatch') : t('sales.noGroup')}
+        </p>
       ) : (
         <div className="overflow-x-auto">
           <table className="admin-data-table min-w-[1180px]">
@@ -102,7 +111,7 @@ export default function SalesGymTable({ gyms }) {
                 <th>{t('table.status')}</th>
                 <th>{t('sales.licenseEnds')}</th>
                 <th>{t('sales.registered')}</th>
-                <th className="text-right">{t('sales.paid')}</th>
+                <th className="text-right">{t('sales.paidToNiku')}</th>
                 <th className="text-right">{t('sales.firstPayment')}</th>
                 <th className="text-right">{t('sales.monthly')}</th>
               </tr>

@@ -14,17 +14,20 @@ import EmptyState from '../../components/EmptyState';
 import ErrorRetryBanner from '../../components/ErrorRetryBanner';
 import SalesGymTable from '../../components/SalesGymTable';
 
+function ratesMissing(summary) {
+  return summary?.commissionPercent == null || summary?.monthlyCommissionPercent == null;
+}
+
 function rateHint(summary, t, kind) {
-  if (summary?.commissionPercent == null || summary?.monthlyCommissionPercent == null) {
-    return t('sales.commissionUnset');
-  }
   if (kind === 'month') {
+    if (ratesMissing(summary)) return t('sales.monthHintUnset');
     return t('sales.monthHint', {
       first: formatMoney(Number(summary.firstCommissionThisMonth || 0)),
       monthly: formatMoney(Number(summary.monthlyCommissionThisMonth || 0)),
     });
   }
   const monthly = kind === 'monthly';
+  if (ratesMissing(summary)) return t(monthly ? 'sales.monthlyHintUnset' : 'sales.firstHintUnset');
   return t(monthly ? 'sales.monthlyHint' : 'sales.firstHint', {
     percent: Number(monthly ? summary.monthlyCommissionPercent : summary.commissionPercent),
     amount: formatMoney(Number(monthly ? summary.laterPayment : summary.firstPayment) || 0),
@@ -45,7 +48,7 @@ export default function SalesDashboard() {
     try {
       const res = await getSalesSummary(apiFetch);
       const data = await parseApiResponse(res);
-      if (!res.ok) throw new Error(data.error || t('sales.loadFailed'));
+      if (!res.ok) throw new Error(data.error || t('sales.loadHomeFailed'));
       setSummary(data);
     } catch (err) {
       setError(err.message);
@@ -64,7 +67,14 @@ export default function SalesDashboard() {
     <div>
       <PageHeader
         title={t('sales.dashboardTitle')}
-        subtitle={t('sales.dashboardSubtitle')}
+        subtitle={
+          !summary || ratesMissing(summary)
+            ? t('sales.dashboardSubtitleUnset')
+            : t('sales.dashboardSubtitle', {
+                signup: Number(summary.commissionPercent),
+                renewal: Number(summary.monthlyCommissionPercent),
+              })
+        }
         actions={
           <Button onClick={() => navigate('/sales/register')}>
             {t('sales.registerGym')}

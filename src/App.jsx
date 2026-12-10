@@ -38,6 +38,7 @@ const AdminSales = lazyWithRetry(() => import('./pages/admin/AdminSales'));
 const AdminSalesDetail = lazyWithRetry(() => import('./pages/admin/AdminSalesDetail'));
 const SalesLayout = lazyWithRetry(() => import('./layouts/SalesLayout'));
 const SalesDashboard = lazyWithRetry(() => import('./pages/sales/SalesDashboard'));
+const SalesRevenue = lazyWithRetry(() => import('./pages/sales/SalesRevenue'));
 const SalesRegisterGym = lazyWithRetry(() => import('./pages/sales/SalesRegisterGym'));
 
 function RouteFallback() {
@@ -198,6 +199,7 @@ export default function App() {
                 }
               >
                 <Route index element={<SalesDashboard />} />
+                <Route path="revenue" element={<SalesRevenue />} />
                 <Route path="register" element={<SalesRegisterGym />} />
               </Route>
 

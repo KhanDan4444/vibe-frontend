@@ -64,7 +64,7 @@
 | Notification inbox | Activity payments do not repeat “Recorded.” Unread Needs attention uses a small dot, not a bar. Icon circles keep their status colors. Show all names activity. On the phone and the web, the activity chevron opens that member’s profile | 2026-10-14 |
 | Enrollment in the message log | The Telegram link welcome counts as Enrollment, including messages already stored. No separate type chip | 2026-10-14 |
 | Sales role | Web login only. Admin creates the account (name, Ethiopian phone, username, password, first-payment percent, monthly percent). Sales registers gyms with the same enroll form. The gym stores who registered it. Admin enroll and public signup stay unassigned. The first license payment on that gym uses the larger percent. Every later license payment uses the smaller percent, while the gym stays. Not the gym’s member payments. The phone app rejects Sales login | 2026-12-09 |
-| Sales home | Each gym shows the owner, phone, license end, the first license payment, the first-payment cut, and the monthly cut. Groups match admin: trial, active, due soon (3 days), expired or suspended. This month is both cuts on payments dated this month. Search matches gym, city, or owner | 2026-12-09 |
+| Sales home | Cards are named Signup cut and Renewal cut. Each gym shows the owner, phone, license end, what the gym paid Niku, the signup cut, and the renewal cut. Groups match admin: trial, active, due soon (3 days), expired or suspended. This month is both cuts on payments dated this month. Search matches gym, city, or owner. Revenue lists every gym with what it paid Niku, the signup cut, and the next renewal cut from the current plan. That next cut is not added into money already earned. Revenue opens on This month. The period control matches other revenue pages, plus All time. A period shows the signup cut and the renewal cut from license payments dated in that range. The sales menu is Dashboard, then Register gym, then Revenue. Sales register copy stays on the dashboard. Percent fields are Signup percent and Renewal percent. Next renewal says it is not in Earned | 2026-12-09 |
 
 ---
 
@@ -79,7 +79,7 @@
 - Do **not** add teal glow / heavy glow on auth or sidebar logo.
 - Do **not** put Platform Admin or Sales flows into the mobile app. Sales signs in on the web only.
 - Sales commission is two rates the admin set. The first license payment on a gym they registered uses the first-payment percent. Every later license payment uses the monthly percent, while that gym is not deleted. Do not count the gym’s member payments, and do not assign admin enrolls or public signups to a sales person.
-- The sales home shows owner, phone, license end, the first license payment, the first-payment cut, the monthly cut, and the groups trial, active, due soon, and expired. This month is both cuts on payments dated this month. Search matches gym, city, or owner. Do not open members or member payments from that list.
+- The sales home names the two amounts Signup cut and Renewal cut. It shows owner, phone, license end, what the gym paid Niku, those two cuts, and the groups trial, active, due soon, and expired. This month is both cuts on payments dated this month. Search matches gym, city, or owner. Revenue lists every gym with what it paid Niku, the signup cut, and the next renewal cut. The next renewal cut is the monthly percent of the current plan, due when the gym pays again. Do not add that upcoming cut into money already earned. Revenue opens on This month. The period control uses the same presets as other revenue pages, plus All time. That period shows the signup cut and the renewal cut from license payments dated in the range, and it does not include the upcoming next renewal. Do not open members or member payments from that list. The sales menu order is Dashboard, Register gym, then Revenue. Sales register copy stays on that dashboard and does not send them to a gym profile. The percent fields are named Signup percent and Renewal percent. The next renewal card says it is not part of Earned.
 - Do **not** collect payment gateway checkout in v1 (manual record only).
 - Do **not** hardcode secrets or commit `.env` credentials.
 - Do **not** rewrite or delete past **Session log** entries.
@@ -192,7 +192,7 @@
 - Gym Branches table: live trainer count sits beside Staff. Former trainers are not included.
 - Team staff list does not show email. Email stays on the add and edit staff form.
 - Trainer member list: each row shows the sum of that member’s trainer-fee payments. Membership payments stay out of that figure. Trainer fee is labeled once, in a right-aligned column. 0 ETB stays quiet. A search field filters the list. When the gym has more than one branch, the branch name appears once at the top left and is not repeated on each member. On the phone, the phone number stays on one line under the name, and the plan is the line under that.
-- Roles: Platform Admin (web only), Sales (web only), Gym Owner, Front Desk (legacy Help Desk / Gym Staff). Sales registers gyms. Admin sets a first-payment percent and a smaller monthly percent. Their dashboard is those gyms, the owner phone, the license end, the cut of the first license payment, and the cut of later license payments while the gym stays. Admin enroll and public signup stay unassigned.
+- Roles: Platform Admin (web only), Sales (web only), Gym Owner, Front Desk (legacy Help Desk / Gym Staff). Sales registers gyms. Admin sets a first-payment percent and a smaller monthly percent. Their dashboard is those gyms, the owner phone, the license end, the cut of the first license payment, and the cut of later license payments while the gym stays. Revenue lists every gym with what it paid Niku, the signup cut, and the next renewal cut from the current plan. That next cut is not part of money already earned. Revenue opens on This month. The period control is All time plus the same presets as other revenue pages. A chosen period shows the signup cut and the renewal cut from license payments in that range, and leaves the upcoming next renewal off those totals. Admin enroll and public signup stay unassigned. The sales menu order is Dashboard, Register gym, then Revenue. Sales register copy stays on that dashboard and does not send them to a gym profile. The percent fields are named Signup percent and Renewal percent. The next renewal card says it is not part of Earned.
 - License: `active` → `suspended` (read-only) → `expired` (lockout).
 - v1 signup: OTP + city + optional address → **default SaaS plan**, no payment, **no trial**.
 - Admin enroll: same identity fields + plan + optional payment.
@@ -1338,6 +1338,88 @@ Filter selected = soft or solid accent (green/teal OK). Sheets radius top 22. Of
 - **Styles / customs:** Decision index, Do not regress, and Standing product updated.
 - **Do-not-regress:** the first license payment and later license payments use different percents. Member payments stay out.
 - **Follow-ups:** run `npm run db:migrate` in `vibe` before deploying the API. Needs an API deploy and a web deploy.
+
+### 2026-12-09 — Signup cut and renewal cut
+
+- **Asked:** First payment and Monthly on the sales home were vague.
+- **Decided / why:** Those cards are the sales person’s earnings, not the gym’s payment. Signup cut is earned once, from the first license payment. Renewal cut is earned each time the gym pays again. The line under the title states the two percents. When they are not set yet, that line says an admin still needs to set them, and each card explains its own rule.
+- **Shipped:** web sales home, admin sales detail, add-sales form, gym table, en/am/om.
+- **Styles / customs:** Decision index and Do not regress updated.
+- **Do-not-regress:** those two cards stay named Signup cut and Renewal cut.
+- **Follow-ups:** needs a web deploy.
+
+### 2026-12-09 — Sales revenue menu
+
+- **Asked:** Give the sales role a Revenue menu that shows their revenue for every gym, with the signup cut and the renewal cut.
+- **Decided / why:** Revenue sits in the sales menu between Dashboard and Register gym. It uses the same cuts as the home. Each row is one gym: what it paid first, the signup cut, the renewal cut, and the total. The cards are those two cuts and the total across every gym. Search matches the gym, the city, or the owner. Member payments stay off the page.
+- **Shipped:** web `SalesRevenue.jsx`, sales menu, `/sales/revenue`, en/am/om.
+- **Styles / customs:** Decision index, Do not regress, and Standing product updated.
+- **Do-not-regress:** the sales Revenue page stays a per-gym signup cut and renewal cut. Member payments stay off it.
+- **Follow-ups:** needs a web deploy.
+
+### 2026-12-09 — Paid to Niku and next renewal
+
+- **Asked:** The revenue columns did not say who the first payment was paid to, and the renewal cut belongs to the coming payment, not money already received.
+- **Decided / why:** The gym’s first license payment is labeled Paid to Niku. Signup cut is the sales person’s share of that payment. Next renewal is the monthly percent of the gym’s current plan, earned when the gym pays again. A trial has no next renewal yet. Money already earned stays on its own card and does not include the upcoming cut.
+- **Shipped:** `vibe/utils/salesStats.js`; web sales Revenue page, sales gym table header, en/am/om.
+- **Styles / customs:** Decision index and Do not regress updated.
+- **Do-not-regress:** next renewal is the upcoming plan payment, not renewals already paid.
+- **Follow-ups:** needs an API deploy and a web deploy.
+
+---
+
+### 2026-12-09 — Sales revenue period
+
+- **Asked:** Put this month, last month, and the same kind of range on the sales Revenue page.
+- **Decided / why:** The page uses the same period control as the other revenue pages, with All time as the full picture. All time keeps Paid to Niku, the signup cut, and the next renewal. A chosen period shows the signup cut and the renewal cut from license payments dated in that range. The upcoming next renewal stays out of those totals.
+- **Shipped:** `vibe/utils/salesStats.js`, `vibe/routes/sales.js`, web `SalesRevenue.jsx`, en/am/om.
+- **Styles / customs:** Decision index, Do not regress, and Standing product updated.
+- **Do-not-regress:** a period total is payments dated in that range. Do not add the upcoming next renewal into it.
+- **Follow-ups:** needs an API deploy and a web deploy.
+
+---
+
+### 2026-12-09 — Sales revenue opens on this month
+
+- **Asked:** Make This month the default on the sales Revenue page.
+- **Decided / why:** The page opens on This month, the same default as the other revenue pages. All time stays in the list for the full picture, including the next renewal.
+- **Shipped:** web `SalesRevenue.jsx`.
+- **Styles / customs:** Decision index, Do not regress, and Standing product updated.
+- **Do-not-regress:** sales Revenue opens on This month.
+- **Follow-ups:** needs a web deploy.
+
+---
+
+### 2026-12-09 — Register gym first in the sales menu
+
+- **Asked:** Put Register gym first in the sales menu.
+- **Decided / why:** Registering a gym is the action sales opens the app to do. The menu order is Register gym, Dashboard, then Revenue. Signing in still lands on the dashboard.
+- **Shipped:** web `SalesLayout.jsx`.
+- **Styles / customs:** Decision index, Do not regress, and Standing product updated.
+- **Do-not-regress:** the sales menu stays Register gym, Dashboard, Revenue.
+- **Follow-ups:** needs a web deploy.
+
+---
+
+### 2026-12-09 — Dashboard first in the sales menu
+
+- **Asked:** Put Dashboard first in the sales menu.
+- **Decided / why:** The menu order is Dashboard, Register gym, then Revenue. Signing in still lands on the dashboard.
+- **Shipped:** web `SalesLayout.jsx`.
+- **Styles / customs:** Decision index, Do not regress, and Standing product updated.
+- **Do-not-regress:** the sales menu stays Dashboard, Register gym, Revenue.
+- **Follow-ups:** needs a web deploy.
+
+---
+
+### 2026-12-09 — Easy sales wording fixes
+
+- **Asked:** Do the easy improvements from the sales flow review.
+- **Decided / why:** Keep the screens. Change the words that send a salesperson to a gym profile, and separate a percent from the birr it produces. Next renewal stays out of Earned and says so on the card. A gym list with someone due soon opens on that group.
+- **Shipped:** web register copy for sales, percent labels, revenue card, sales gym table, admin sales list, en/am/om.
+- **Styles / customs:** Decision index, Do not regress, and Standing product updated.
+- **Do-not-regress:** sales register copy does not point at a gym profile. Signup percent and Renewal percent name the rates. Next renewal is labeled as not part of Earned.
+- **Follow-ups:** needs a web deploy. The ten-column home table was left as it is.
 
 ---
 

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../context/AuthContext';
@@ -54,7 +54,13 @@ export default function AdminSales() {
       const data = await parseApiResponse(res);
       if (!res.ok) throw new Error(data.error || t('sales.saveFailed'));
       setOpen(false);
-      showFlash(flashFromKey(t, 'salesAdded', { subtitleParams: { name: payload.name } }));
+      showFlash(flashFromKey(t, 'salesAdded', {
+        subtitleParams: {
+          name: payload.name,
+          signup: payload.commission_percent,
+          renewal: payload.monthly_commission_percent,
+        },
+      }));
       await load();
     } catch (err) {
       setFormError(err.message);
@@ -90,8 +96,8 @@ export default function AdminSales() {
                   <th>{t('sales.phone')}</th>
                   <th>{t('sales.username')}</th>
                   <th className="text-right">{t('sales.gymCount')}</th>
-                  <th className="text-right">{t('sales.rate')}</th>
-                  <th className="text-right">{t('sales.commission')}</th>
+                  <th className="text-right">{t('sales.signupPercent')}</th>
+                  <th className="text-right">{t('sales.earned')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -101,7 +107,15 @@ export default function AdminSales() {
                     className="cursor-pointer"
                     onClick={() => navigate(`/admin/sales/${row.id}`)}
                   >
-                    <td className="font-medium text-app-text-strong">{row.name}</td>
+                    <td>
+                      <Link
+                        to={`/admin/sales/${row.id}`}
+                        className="font-medium text-app-text-strong hover:underline"
+                        onClick={(event) => event.stopPropagation()}
+                      >
+                        {row.name}
+                      </Link>
+                    </td>
                     <td>{row.phone || '—'}</td>
                     <td>{row.username}</td>
                     <td className="text-right tabular-nums">{row.gym_count}</td>
@@ -110,7 +124,7 @@ export default function AdminSales() {
                       <div className="text-xs text-app-muted">
                         {row.monthly_commission_percent == null
                           ? '—'
-                          : `${Number(row.monthly_commission_percent)}% ${t('sales.monthly')}`}
+                          : `${Number(row.monthly_commission_percent)}% ${t('sales.renewalPercent')}`}
                       </div>
                     </td>
                     <td className="text-right tabular-nums">{formatMoney(Number(row.commission || 0))}</td>

@@ -1,6 +1,6 @@
 import { Suspense, useMemo, useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
-import { Building2, LayoutDashboard, Menu, X } from 'lucide-react';
+import { Building2, DollarSign, LayoutDashboard, Menu, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import LanguageSwitcher from '../components/LanguageSwitcher';
 import UserProfileMenu from '../components/UserProfileMenu';
@@ -60,11 +60,16 @@ export default function SalesLayout() {
     collapseToggleRef,
   } = useSidebarCollapsed();
 
-  const section = location.pathname.startsWith('/sales/register') ? 'register' : 'dashboard';
+  const section = location.pathname.startsWith('/sales/register')
+    ? 'register'
+    : location.pathname.startsWith('/sales/revenue')
+      ? 'revenue'
+      : 'dashboard';
   const navItems = useMemo(
     () => [
       { section: 'dashboard', to: '/sales', icon: LayoutDashboard, labelKey: 'nav.dashboard' },
       { section: 'register', to: '/sales/register', icon: Building2, labelKey: 'sales.registerGym' },
+      { section: 'revenue', to: '/sales/revenue', icon: DollarSign, labelKey: 'nav.revenue' },
     ],
     []
   );

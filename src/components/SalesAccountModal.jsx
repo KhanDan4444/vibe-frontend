@@ -102,7 +102,7 @@ export default function SalesAccountModal({ isOpen, onClose, onSubmit, saving = 
           </div>
           <div>
             <label htmlFor="sales-commission" className="form-label">
-              {t('sales.firstPayment')}
+              {t('sales.signupPercent')}
               <RequiredMark />
             </label>
             <div className="relative">
@@ -120,7 +120,7 @@ export default function SalesAccountModal({ isOpen, onClose, onSubmit, saving = 
           </div>
           <div>
             <label htmlFor="sales-monthly" className="form-label">
-              {t('sales.monthly')}
+              {t('sales.renewalPercent')}
               <RequiredMark />
             </label>
             <div className="relative">
@@ -134,6 +134,11 @@ export default function SalesAccountModal({ isOpen, onClose, onSubmit, saving = 
               <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-sm text-app-muted">%</span>
             </div>
             <p className="mt-1 text-xs text-app-muted">{t('sales.monthlyHelp')}</p>
+            {!Number.isNaN(parseCommissionPercent(commission)) &&
+            !Number.isNaN(parseCommissionPercent(monthly)) &&
+            parseCommissionPercent(monthly) > parseCommissionPercent(commission) ? (
+              <p className="mt-1 text-xs text-app-muted">{t('sales.renewalHigher')}</p>
+            ) : null}
             <FieldError message={fieldErrorMessage(fieldErrors, 'monthly')} />
           </div>
           <div>

@@ -18,17 +18,20 @@ import EmptyState from '../../components/EmptyState';
 import ErrorRetryBanner from '../../components/ErrorRetryBanner';
 import SalesGymTable from '../../components/SalesGymTable';
 
+function ratesMissing(detail) {
+  return detail?.commissionPercent == null || detail?.monthlyCommissionPercent == null;
+}
+
 function rateHint(detail, t, kind) {
-  if (detail?.commissionPercent == null || detail?.monthlyCommissionPercent == null) {
-    return t('sales.commissionUnset');
-  }
   if (kind === 'month') {
+    if (ratesMissing(detail)) return t('sales.monthHintUnset');
     return t('sales.monthHint', {
       first: formatMoney(Number(detail.firstCommissionThisMonth || 0)),
       monthly: formatMoney(Number(detail.monthlyCommissionThisMonth || 0)),
     });
   }
   const monthly = kind === 'monthly';
+  if (ratesMissing(detail)) return t(monthly ? 'sales.monthlyHintUnset' : 'sales.firstHintUnset');
   return t(monthly ? 'sales.monthlyHint' : 'sales.firstHint', {
     percent: Number(monthly ? detail.monthlyCommissionPercent : detail.commissionPercent),
     amount: formatMoney(Number(monthly ? detail.laterPayment : detail.firstPayment) || 0),
@@ -88,7 +91,9 @@ export default function AdminSalesDetail() {
       const res = await updateAdminSalesCommission(apiFetch, id, commissionPercent, monthlyPercent);
       const data = await parseApiResponse(res);
       if (!res.ok) throw new Error(data.error || t('sales.saveFailed'));
-      showFlash(flashFromKey(t, 'saved'));
+      showFlash(flashFromKey(t, 'salesRates', {
+        subtitleParams: { signup: commissionPercent, renewal: monthlyPercent },
+      }));
       await load();
     } catch (err) {
       setRateError(err.message);
@@ -158,7 +163,7 @@ export default function AdminSalesDetail() {
         <div className="mb-6 flex flex-wrap items-end gap-3">
           <div>
             <label htmlFor="sales-rate" className="form-label">
-              {t('sales.firstPayment')}
+              {t('sales.signupPercent')}
             </label>
             <div className="relative w-28">
               <input
@@ -175,7 +180,7 @@ export default function AdminSalesDetail() {
           </div>
           <div>
             <label htmlFor="sales-monthly-rate" className="form-label">
-              {t('sales.monthly')}
+              {t('sales.renewalPercent')}
             </label>
             <div className="relative w-28">
               <input
@@ -189,6 +194,11 @@ export default function AdminSalesDetail() {
             </div>
             <FieldError message={fieldErrorMessage(monthlyError ? { monthly: monthlyError } : {}, 'monthly')} />
             <p className="mt-1 max-w-xs text-xs text-app-muted">{t('sales.monthlyHelp')}</p>
+            {!Number.isNaN(parseCommissionPercent(rate)) &&
+            !Number.isNaN(parseCommissionPercent(monthly)) &&
+            parseCommissionPercent(monthly) > parseCommissionPercent(rate) ? (
+              <p className="mt-1 max-w-xs text-xs text-app-muted">{t('sales.renewalHigher')}</p>
+            ) : null}
           </div>
           <Button type="button" onClick={saveRate} disabled={savingRate}>
             {savingRate ? t('sales.saving') : t('common.save')}

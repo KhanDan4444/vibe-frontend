@@ -115,6 +115,9 @@ export default function RegisterGymModal({
   error: externalError,
   variant = 'modal',
   backLabelKey = 'modals.registerGym.backToGyms',
+  forSales = false,
+  signupPercent = null,
+  draftKey = ADMIN_REGISTER_GYM_DRAFT_KEY,
 }) {
   const { t } = useTranslation();
   const isPage = variant === 'page';
@@ -244,7 +247,7 @@ export default function RegisterGymModal({
   );
 
   const { clearDraft: clearAdminRegisterStorageDraft } = useLocalStorageDraft({
-    key: ADMIN_REGISTER_GYM_DRAFT_KEY,
+    key: draftKey,
     enabled: Boolean(isOpen && !registerDone),
     value: adminRegisterDraftValue,
     isDirty: adminRegisterGymDraftIsDirty,
@@ -430,7 +433,7 @@ export default function RegisterGymModal({
     setSubmitting(true);
     try {
       await onSubmit(payload);
-      clearLocalStorageDraft(ADMIN_REGISTER_GYM_DRAFT_KEY);
+      clearLocalStorageDraft(draftKey);
       clearAdminRegisterStorageDraft();
       if (isPage) {
         setRegisterDone({
@@ -455,7 +458,7 @@ export default function RegisterGymModal({
   };
 
   const startAnother = () => {
-    clearLocalStorageDraft(ADMIN_REGISTER_GYM_DRAFT_KEY);
+    clearLocalStorageDraft(draftKey);
     clearAdminRegisterStorageDraft();
     resetDraft();
     setRegisterDone(null);
@@ -656,7 +659,9 @@ export default function RegisterGymModal({
   const step2Fields = (
     <section className="space-y-4">
       {saasPlans.length === 0 ? (
-        <div className="ui-alert-amber">{t('modals.registerGym.needSaasPlanOrTrial')}</div>
+        <div className="ui-alert-amber">
+          {t(forSales ? 'sales.planOrTrial' : 'modals.registerGym.needSaasPlanOrTrial')}
+        </div>
       ) : null}
       <div>
         <label className="form-label">
@@ -721,7 +726,9 @@ export default function RegisterGymModal({
   const step3Fields = isFreeTrial ? (
     <section className="space-y-4">
       <div className="ui-alert-emerald">
-        {t('modals.registerGym.freeTrialBanner', { days: trialDaysNum > 0 ? trialDaysNum : '—' })}
+        {t(forSales ? 'sales.trialStays' : 'modals.registerGym.freeTrialBanner', {
+          days: trialDaysNum > 0 ? trialDaysNum : '—',
+        })}
       </div>
     </section>
   ) : (
@@ -806,7 +813,11 @@ export default function RegisterGymModal({
         </div>
       ) : (
         <div className="ui-alert-amber">
-          <span dangerouslySetInnerHTML={{ __html: t('modals.registerGym.unpaidBanner') }} />
+          {forSales ? (
+            <span>{t('sales.unpaidStays')}</span>
+          ) : (
+            <span dangerouslySetInnerHTML={{ __html: t('modals.registerGym.unpaidBanner') }} />
+          )}
         </div>
       )}
     </section>
@@ -857,7 +868,7 @@ export default function RegisterGymModal({
               {registerStep < 3 ? (
                 <Button
                   type="button"
-                  disabled={isBusy || (registerStep === 2 && saasPlans.length === 0)}
+                  disabled={isBusy || (registerStep === 2 && saasPlans.length === 0 && !isFreeTrial)}
                   onClick={goNext}
                   className="w-full sm:w-auto"
                 >
@@ -891,7 +902,12 @@ export default function RegisterGymModal({
         <Button type="button" variant="secondary" onClick={onClose} className="w-full sm:w-auto">
           {t('common.cancel')}
         </Button>
-        <Button type="submit" loading={isBusy} disabled={saasPlans.length === 0} className="w-full sm:w-auto">
+        <Button
+          type="submit"
+          loading={isBusy}
+          disabled={saasPlans.length === 0 && saasPlanId !== FREE_TRIAL_PLAN_VALUE}
+          className="w-full sm:w-auto"
+        >
           {isBusy ? t('common.processing') : t('modals.registerGym.save')}
         </Button>
       </div>
@@ -914,6 +930,17 @@ export default function RegisterGymModal({
           ]
             .filter(Boolean)
             .join(' · ');
+      const signupCut =
+        forSales && signupPercent != null && registerDone.amount != null
+          ? Math.round((Number(registerDone.amount) * Number(signupPercent)) / 100 * 100) / 100
+          : null;
+      const successBody = registerDone.skipPayment
+        ? t(forSales ? 'sales.successUnpaid' : 'modals.registerGym.successUnpaid')
+        : forSales
+          ? signupCut == null
+            ? t('sales.successPaidNoRate')
+            : t('sales.successPaidCut', { cut: formatMoney(signupCut) })
+          : t('modals.registerGym.successPaid');
 
       return (
         <div className="mx-auto w-full max-w-xl enroll-success-in">
@@ -924,11 +951,7 @@ export default function RegisterGymModal({
               </div>
               <h2 className={`${modalTitle} text-xl sm:text-xl`}>{t('modals.registerGym.successTitle')}</h2>
               <p className="mt-2 text-base font-semibold text-app-text-strong">{registerDone.gymName}</p>
-              <p className="mt-1 text-sm text-app-muted">
-                {registerDone.skipPayment
-                  ? t('modals.registerGym.successUnpaid')
-                  : t('modals.registerGym.successPaid')}
-              </p>
+              <p className="mt-1 text-sm text-app-muted">{successBody}</p>
               <dl className="mt-5 w-full space-y-2 text-left text-sm">
                 <div className="flex justify-between gap-3">
                   <dt className="text-app-muted">{t('modals.registerGym.ownerName')}</dt>

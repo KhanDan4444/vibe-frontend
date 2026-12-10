@@ -19,6 +19,9 @@ export default function RegisterGym({
   loadPlansRequest = getSaasPlans,
   backTo = ADMIN_SECTION_PATH.gyms,
   backLabelKey = 'modals.registerGym.backToGyms',
+  forSales = false,
+  signupPercent = null,
+  draftKey,
 }) {
   const navigate = useNavigate();
   const { t } = useTranslation();
@@ -119,6 +122,9 @@ export default function RegisterGym({
       isOpen
       onClose={goBack}
       backLabelKey={backLabelKey}
+      forSales={forSales}
+      signupPercent={signupPercent}
+      draftKey={draftKey}
       onSubmit={handleSubmit}
       saasPlans={saasPlans}
       saving={saving}

@@ -1,4 +1,11 @@
-export const getSalesSummary = (apiFetch) => apiFetch('/sales/summary');
+export const getSalesSummary = (apiFetch, params) => {
+  const search = new URLSearchParams();
+  if (params?.preset) search.set('preset', params.preset);
+  if (params?.from) search.set('from', params.from);
+  if (params?.to) search.set('to', params.to);
+  const query = search.toString();
+  return apiFetch(query ? `/sales/summary?${query}` : '/sales/summary');
+};
 
 export const getSalesPlans = (apiFetch) => apiFetch('/sales/saas-plans');
 
