@@ -4,7 +4,7 @@ import { Banknote, Building2, DollarSign, Wallet } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../context/AuthContext';
 import { useFlash } from '../../context/FlashContext';
-import { getAdminSalesDetail, updateAdminSalesCommission } from '../../services/salesService';
+import { getAdminSalesDetail, updateAdminSalesCommission, updateAdminSalesPayout } from '../../services/salesService';
 import { parseApiResponse } from '../../utils/api';
 import { formatMoney } from '../../utils/formatMoney';
 import { FORM_INPUT_CLASS, fieldErrorMessage, inputClass, parseCommissionPercent } from '../../utils/validation';
@@ -51,6 +51,7 @@ export default function AdminSalesDetail() {
   const [rateError, setRateError] = useState('');
   const [monthlyError, setMonthlyError] = useState('');
   const [savingRate, setSavingRate] = useState(false);
+  const [savingPayout, setSavingPayout] = useState('');
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -99,6 +100,37 @@ export default function AdminSalesDetail() {
       setRateError(err.message);
     } finally {
       setSavingRate(false);
+    }
+  };
+
+  const markPayout = async (gym, part) => {
+    const current = part === 'signup' ? gym.first_payout_status : gym.later_payout_status;
+    if (current !== 'paid' && current !== 'pending') return;
+    const status = current === 'paid' ? 'pending' : 'paid';
+    setSavingPayout(`${gym.id}:${part}`);
+    setError('');
+    try {
+      const res = await updateAdminSalesPayout(apiFetch, id, {
+        gym_id: gym.id,
+        part,
+        status,
+      });
+      const data = await parseApiResponse(res);
+      if (!res.ok) throw new Error(data.error || t('sales.saveFailed'));
+      const next = await getAdminSalesDetail(apiFetch, id);
+      const fresh = await parseApiResponse(next);
+      if (!next.ok) throw new Error(fresh.error || t('sales.loadFailed'));
+      setDetail(fresh);
+      showFlash(flashFromKey(t, 'salesPayout', {
+        subtitleParams: {
+          gym: gym.name,
+          status: t(status === 'paid' ? 'sales.payoutPaid' : 'sales.payoutPending'),
+        },
+      }));
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setSavingPayout('');
     }
   };
 
@@ -211,7 +243,7 @@ export default function AdminSalesDetail() {
         ) : gyms.length === 0 ? (
           <EmptyState icon={Building2} title={t('sales.emptyTitle')} body={t('sales.adminDetailEmpty')} />
         ) : (
-          <SalesGymTable gyms={gyms} />
+          <SalesGymTable gyms={gyms} onPayout={markPayout} savingPayout={savingPayout} />
         )}
       </Card>
     </div>

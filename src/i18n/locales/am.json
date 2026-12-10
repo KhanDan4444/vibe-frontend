@@ -1857,6 +1857,14 @@
     "dueSoonDays": "በቅርብ የሚያልቅ · 3 ቀን",
     "noGroup": "በዚህ ቡድን ጂም የለም።",
     "firstLicensePayment": "የመጀመሪያ የፍቃድ ክፍያ",
+    "payout": "ክፍያ",
+    "payoutToSales": "ለሽያጭ ሰው",
+    "payoutPaid": "ተከፍሏል",
+    "payoutPending": "በመጠባበቅ ላይ",
+    "payoutSignup": "ምዝገባ",
+    "payoutRenewal": "እድሳት",
+    "payoutMarkPaid": "ተከፍሏል ምልክት አድርግ",
+    "payoutMarkPending": "በመጠባበቅ ላይ ምልክት አድርግ",
     "loadHomeFailed": "ጂሞችዎን መጫን አልተቻለም።",
     "loadRevenueFailed": "ገቢውን መጫን አልተቻለም።",
     "planOrTrial": "የተከፈለ እቅድ እስካሁን የለም። በነጻ ሙከራ መመዝገብ ይችላሉ።",
@@ -2055,6 +2063,10 @@
     "salesRates": {
       "title": "መቶኛዎቹ ተቀምጠዋል",
       "subtitle": "ምዝገባ {{signup}}%፣ እድሳት {{renewal}}%።"
+    },
+    "salesPayout": {
+      "title": "ክፍያው ተዘምኗል",
+      "subtitle": "{{gym}} {{status}} ነው።"
     },
     "salesAdded": {
       "title": "የሽያጭ መለያ ተፈጥሯል",

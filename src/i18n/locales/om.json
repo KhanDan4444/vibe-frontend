@@ -1868,6 +1868,14 @@
     "dueSoonDays": "Dhiyootti xumurama · guyyoota 3",
     "noGroup": "Garee kana keessa jimii hin jiru.",
     "firstLicensePayment": "Kaffaltii heyyamaa jalqabaa",
+    "payout": "Kaffaltii",
+    "payoutToSales": "Nama gurgurtaaf",
+    "payoutPaid": "Kaffalame",
+    "payoutPending": "Eeggataa",
+    "payoutSignup": "Galmee",
+    "payoutRenewal": "Haaromsa",
+    "payoutMarkPaid": "Kaffalame jedhi",
+    "payoutMarkPending": "Eeggataa jedhi",
     "loadHomeFailed": "Jimiilee kee fe'uu hin dandeenye.",
     "loadRevenueFailed": "Galii fe'uu hin dandeenye.",
     "planOrTrial": "Karoora kaffaltiin qabu ammatti hin jiru. Yaalii bilisaatiin galmeessuu dandeessa.",
@@ -2066,6 +2074,10 @@
     "salesRates": {
       "title": "Sadarkaan kuufameera",
       "subtitle": "Galmee {{signup}}%, haaromsa {{renewal}}%."
+    },
+    "salesPayout": {
+      "title": "Kaffaltiin haaromfameera",
+      "subtitle": "{{gym}} {{status}} dha."
     },
     "salesAdded": {
       "title": "Akkaawuntiin gurgurtaa uumameera",

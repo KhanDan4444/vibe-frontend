@@ -4,6 +4,7 @@ import { formatMoney } from '../utils/formatMoney';
 import { formatDisplayDate } from '../utils/date';
 import SearchField from './SearchField';
 import { FilterChip, FilterChipBar } from './FilterChip';
+import PayoutStatus from './PayoutStatus';
 
 function statusLabel(gym, t) {
   if (gym.license_bucket === 'trial') return t('filters.onTrial');
@@ -13,7 +14,7 @@ function statusLabel(gym, t) {
   return t('status.expired');
 }
 
-export default function SalesGymTable({ gyms }) {
+export default function SalesGymTable({ gyms, onPayout, savingPayout }) {
   const { t } = useTranslation();
   const [query, setQuery] = useState('');
   const [bucket, setBucket] = useState('all');
@@ -101,7 +102,7 @@ export default function SalesGymTable({ gyms }) {
         </p>
       ) : (
         <div className="overflow-x-auto">
-          <table className="admin-data-table min-w-[1180px]">
+          <table className="admin-data-table min-w-[1320px]">
             <thead>
               <tr>
                 <th>{t('table.gym')}</th>
@@ -114,6 +115,10 @@ export default function SalesGymTable({ gyms }) {
                 <th className="text-right">{t('sales.paidToNiku')}</th>
                 <th className="text-right">{t('sales.firstPayment')}</th>
                 <th className="text-right">{t('sales.monthly')}</th>
+                <th>
+                  <div>{t('sales.payout')}</div>
+                  <div className="text-xs font-normal text-app-muted">{t('sales.payoutToSales')}</div>
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -142,6 +147,26 @@ export default function SalesGymTable({ gyms }) {
                   <td className="text-right tabular-nums">{formatMoney(Number(gym.first_payment || 0))}</td>
                   <td className="text-right tabular-nums">{formatMoney(Number(gym.first_commission || 0))}</td>
                   <td className="text-right tabular-nums">{formatMoney(Number(gym.monthly_commission || 0))}</td>
+                  <td>
+                    {gym.first_payout_status || gym.later_payout_status ? (
+                      <div className="flex flex-col items-start gap-1">
+                        <PayoutStatus
+                          status={gym.first_payout_status}
+                          label={t('sales.payoutSignup')}
+                          disabled={savingPayout === `${gym.id}:signup`}
+                          onToggle={onPayout ? () => onPayout(gym, 'signup') : undefined}
+                        />
+                        <PayoutStatus
+                          status={gym.later_payout_status}
+                          label={t('sales.payoutRenewal')}
+                          disabled={savingPayout === `${gym.id}:renewal`}
+                          onToggle={onPayout ? () => onPayout(gym, 'renewal') : undefined}
+                        />
+                      </div>
+                    ) : (
+                      '—'
+                    )}
+                  </td>
                 </tr>
               ))}
             </tbody>

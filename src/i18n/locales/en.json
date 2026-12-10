@@ -1899,6 +1899,14 @@
     "dueSoonDays": "Due soon · 3 days",
     "noGroup": "No gyms in this group.",
     "firstLicensePayment": "First license payment",
+    "payout": "Payout",
+    "payoutToSales": "To the salesperson",
+    "payoutPaid": "Paid",
+    "payoutPending": "Pending",
+    "payoutSignup": "Signup",
+    "payoutRenewal": "Renewal",
+    "payoutMarkPaid": "Mark paid",
+    "payoutMarkPending": "Mark pending",
     "loadHomeFailed": "Could not load your gyms.",
     "loadRevenueFailed": "Could not load revenue.",
     "planOrTrial": "No paid plan yet. You can still enroll on Free Trial.",
@@ -2149,6 +2157,10 @@
     "salesRates": {
       "title": "Rates saved",
       "subtitle": "Signup {{signup}}%, renewal {{renewal}}%."
+    },
+    "salesPayout": {
+      "title": "Payout updated",
+      "subtitle": "{{gym}} is {{status}}."
     },
     "salesAdded": {
       "title": "Sales account created",

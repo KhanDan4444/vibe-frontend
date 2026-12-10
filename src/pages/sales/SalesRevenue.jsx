@@ -15,6 +15,7 @@ import Card from '../../components/ui/Card';
 import EmptyState from '../../components/EmptyState';
 import ErrorRetryBanner from '../../components/ErrorRetryBanner';
 import SearchField from '../../components/SearchField';
+import PayoutStatus from '../../components/PayoutStatus';
 import ToolbarPicker from '../../components/ToolbarPicker';
 import { DateField } from '../../components/DateField';
 
@@ -227,7 +228,7 @@ export default function SalesRevenue() {
               <p className="p-6 text-sm text-app-muted">{t('sales.noMatch')}</p>
             ) : (
               <div className="overflow-x-auto">
-                <table className="admin-data-table min-w-[720px]">
+                <table className="admin-data-table min-w-[860px]">
                   <thead>
                     <tr>
                       <th>{t('table.gym')}</th>
@@ -242,6 +243,10 @@ export default function SalesRevenue() {
                       <th className="text-right">
                         {periodMode ? t('sales.monthly') : t('sales.nextRenewal')}
                       </th>
+                      <th>
+                        <div>{t('sales.payout')}</div>
+                        <div className="text-xs font-normal text-app-muted">{t('sales.payoutToSales')}</div>
+                      </th>
                     </tr>
                   </thead>
                   <tbody>
@@ -251,6 +256,8 @@ export default function SalesRevenue() {
                         : Number(gym.first_payment || 0);
                       const signup = periodMode ? gym.first_commission_in_period : gym.first_commission;
                       const third = periodMode ? gym.monthly_commission_in_period : gym.next_renewal;
+                      const signupPayout = periodMode ? gym.first_payout_in_period : gym.first_payout_status;
+                      const renewalPayout = periodMode ? gym.later_payout_in_period : gym.later_payout_status;
                       return (
                         <tr key={gym.id}>
                           <td>
@@ -264,6 +271,16 @@ export default function SalesRevenue() {
                           <td className="text-right tabular-nums">{formatMoney(Number(signup || 0))}</td>
                           <td className="text-right tabular-nums">
                             {!periodMode && third == null ? '—' : formatMoney(Number(third || 0))}
+                          </td>
+                          <td>
+                            {signupPayout || renewalPayout ? (
+                              <div className="flex flex-col items-start gap-1">
+                                <PayoutStatus status={signupPayout} label={t('sales.payoutSignup')} />
+                                <PayoutStatus status={renewalPayout} label={t('sales.payoutRenewal')} />
+                              </div>
+                            ) : (
+                              '—'
+                            )}
                           </td>
                         </tr>
                       );
