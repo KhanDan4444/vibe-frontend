@@ -1896,6 +1896,14 @@
     "username": "የተጠቃሚ ስም",
     "confirmPassword": "የይለፍ ቃል ያረጋግጡ",
     "addTitle": "ሽያጭ ጨምር",
+    "accountTitle": "መለያ",
+    "accountHelp": "ስም፣ ስልክ እና የተጠቃሚ ስም። የይለፍ ቃሉ እንዳለ እንዲቆይ ባዶ ይተውት።",
+    "newPassword": "አዲስ የይለፍ ቃል",
+    "passwordOptional": "አሁን ያለውን ለመጠበቅ ባዶ ይተውት።",
+    "changePercents": "መቶኛዎችን ቀይር",
+    "suspend": "አግድ",
+    "restore": "መልስ",
+    "suspendedHint": "መግባት አይችሉም። ጂሞቻቸው እና ድርሻቸው ይቀራሉ።",
     "saving": "በመቀመጥ ላይ…",
     "fieldRequired": "ይህ መስክ ያስፈልጋል።",
     "usernameMin": "የተጠቃሚ ስም ቢያንስ 3 ፊደላት ይሁን።",
@@ -2071,6 +2079,18 @@
     "salesAdded": {
       "title": "የሽያጭ መለያ ተፈጥሯል",
       "subtitle": "{{name}} መግባት ይችላል። ምዝገባ {{signup}}%፣ እድሳት {{renewal}}%።"
+    },
+    "salesAccount": {
+      "title": "መለያው ተቀምጧል",
+      "subtitle": "{{name}} ተዘምኗል።"
+    },
+    "salesSuspended": {
+      "title": "ታግዷል",
+      "subtitle": "{{name}} መግባት አይችልም።"
+    },
+    "salesRestored": {
+      "title": "ተመልሷል",
+      "subtitle": "{{name}} መግባት ይችላል።"
     },
     "gymRegisteredWithPayment": {
       "title": "ጂም ተመዝግቧል",

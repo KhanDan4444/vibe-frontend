@@ -4,10 +4,10 @@ import { Banknote, Building2, DollarSign, Wallet } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../context/AuthContext';
 import { useFlash } from '../../context/FlashContext';
-import { getAdminSalesDetail, updateAdminSalesCommission, updateAdminSalesPayout } from '../../services/salesService';
+import { getAdminSalesDetail, updateAdminSalesAccount, updateAdminSalesCommission, updateAdminSalesPayout } from '../../services/salesService';
 import { parseApiResponse } from '../../utils/api';
 import { formatMoney } from '../../utils/formatMoney';
-import { FORM_INPUT_CLASS, fieldErrorMessage, inputClass, parseCommissionPercent } from '../../utils/validation';
+import { FORM_INPUT_CLASS, MIN_PASSWORD_LENGTH, fieldErrorMessage, inputClass, isValidEthiopianPhone, parseCommissionPercent } from '../../utils/validation';
 import { flashFromKey } from '../../i18n/flashToast';
 import PageHeader from '../../components/PageHeader';
 import MetricCard from '../../components/MetricCard';
@@ -17,6 +17,9 @@ import FieldError from '../../components/FieldError';
 import EmptyState from '../../components/EmptyState';
 import ErrorRetryBanner from '../../components/ErrorRetryBanner';
 import SalesGymTable from '../../components/SalesGymTable';
+import EthiopianPhoneField from '../../components/EthiopianPhoneField';
+import RequiredMark from '../../components/ui/RequiredMark';
+import StatusBadge from '../../components/StatusBadge';
 
 function ratesMissing(detail) {
   return detail?.commissionPercent == null || detail?.monthlyCommissionPercent == null;
@@ -51,7 +54,16 @@ export default function AdminSalesDetail() {
   const [rateError, setRateError] = useState('');
   const [monthlyError, setMonthlyError] = useState('');
   const [savingRate, setSavingRate] = useState(false);
+  const [editingRates, setEditingRates] = useState(false);
   const [savingPayout, setSavingPayout] = useState('');
+  const [accountName, setAccountName] = useState('');
+  const [accountPhone, setAccountPhone] = useState('');
+  const [accountUsername, setAccountUsername] = useState('');
+  const [accountPassword, setAccountPassword] = useState('');
+  const [accountConfirm, setAccountConfirm] = useState('');
+  const [accountErrors, setAccountErrors] = useState({});
+  const [savingAccount, setSavingAccount] = useState(false);
+  const [savingActive, setSavingActive] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -81,6 +93,16 @@ export default function AdminSalesDetail() {
     setMonthlyError('');
   }, [detail?.sales?.id, detail?.sales?.commission_percent, detail?.sales?.monthly_commission_percent]);
 
+  useEffect(() => {
+    const current = detail?.sales;
+    setAccountName(current?.name || '');
+    setAccountPhone(current?.phone || '');
+    setAccountUsername(current?.username || '');
+    setAccountPassword('');
+    setAccountConfirm('');
+    setAccountErrors({});
+  }, [detail?.sales?.id, detail?.sales?.name, detail?.sales?.phone, detail?.sales?.username]);
+
   const saveRate = async () => {
     const commissionPercent = parseCommissionPercent(rate);
     const monthlyPercent = parseCommissionPercent(monthly);
@@ -95,11 +117,69 @@ export default function AdminSalesDetail() {
       showFlash(flashFromKey(t, 'salesRates', {
         subtitleParams: { signup: commissionPercent, renewal: monthlyPercent },
       }));
+      setEditingRates(false);
       await load();
     } catch (err) {
       setRateError(err.message);
     } finally {
       setSavingRate(false);
+    }
+  };
+
+  const saveAccount = async (event) => {
+    event.preventDefault();
+    const next = {};
+    if (!accountName.trim()) next.name = t('sales.fieldRequired');
+    if (!isValidEthiopianPhone(accountPhone)) next.phone = t('validation.phoneInvalid');
+    if (accountUsername.trim().length < 3) next.username = t('sales.usernameMin');
+    if (accountPassword && accountPassword.length < MIN_PASSWORD_LENGTH) next.password = t('account.passwordMin8');
+    if (accountPassword && accountPassword !== accountConfirm) next.confirmPassword = t('account.passwordMismatch');
+    setAccountErrors(next);
+    if (Object.keys(next).length) return;
+    setSavingAccount(true);
+    setError('');
+    try {
+      const res = await updateAdminSalesAccount(apiFetch, id, {
+        name: accountName.trim(),
+        phone: accountPhone,
+        username: accountUsername.trim().toLowerCase(),
+        password: accountPassword,
+        is_active: detail?.sales?.is_active !== false,
+      });
+      const data = await parseApiResponse(res);
+      if (!res.ok) throw new Error(data.error || t('sales.saveFailed'));
+      showFlash(flashFromKey(t, 'salesAccount', { subtitleParams: { name: accountName.trim() } }));
+      await load();
+    } catch (err) {
+      setAccountErrors({ form: err.message });
+    } finally {
+      setSavingAccount(false);
+    }
+  };
+
+  const setActive = async (isActive) => {
+    const current = detail?.sales;
+    if (!current) return;
+    setSavingActive(true);
+    setError('');
+    try {
+      const res = await updateAdminSalesAccount(apiFetch, id, {
+        name: current.name,
+        phone: current.phone,
+        username: current.username,
+        password: '',
+        is_active: isActive,
+      });
+      const data = await parseApiResponse(res);
+      if (!res.ok) throw new Error(data.error || t('sales.saveFailed'));
+      showFlash(flashFromKey(t, isActive ? 'salesRestored' : 'salesSuspended', {
+        subtitleParams: { name: current.name },
+      }));
+      await load();
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setSavingActive(false);
     }
   };
 
@@ -150,9 +230,23 @@ export default function AdminSalesDetail() {
             : t('sales.adminSubtitle')
         }
         actions={
-          <Link to="/admin/sales" className="text-sm font-medium text-app-muted hover:text-app-text">
-            {t('sales.backToSales')}
-          </Link>
+          <div className="flex items-center gap-3">
+            {sales ? (
+              <Button
+                type="button"
+                variant={sales.is_active === false ? 'secondary' : 'dangerGhost'}
+                onClick={() => setActive(sales.is_active === false)}
+                disabled={savingActive}
+              >
+                {savingActive
+                  ? t('sales.saving')
+                  : t(sales.is_active === false ? 'sales.restore' : 'sales.suspend')}
+              </Button>
+            ) : null}
+            <Link to="/admin/sales" className="text-sm font-medium text-app-muted hover:text-app-text">
+              {t('sales.backToSales')}
+            </Link>
+          </div>
         }
       />
       <ErrorRetryBanner message={error} onRetry={load} />
@@ -192,6 +286,94 @@ export default function AdminSalesDetail() {
         </div>
       ) : null}
       {sales ? (
+        <Card className="mb-6 p-4 sm:p-5">
+          <div className="mb-4 flex flex-wrap items-center gap-2">
+            <h2 className="text-base font-semibold text-app-text-strong">{t('sales.accountTitle')}</h2>
+            {sales.is_active === false ? <StatusBadge status="suspended" /> : null}
+          </div>
+          <p className="mb-4 max-w-xl text-sm text-app-muted">
+            {sales.is_active === false ? t('sales.suspendedHint') : t('sales.accountHelp')}
+          </p>
+          <form onSubmit={saveAccount} className="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label htmlFor="sales-account-name" className="form-label">
+                {t('sales.name')}
+                <RequiredMark />
+              </label>
+              <input
+                id="sales-account-name"
+                value={accountName}
+                onChange={(e) => setAccountName(e.target.value)}
+                className={inputClass(FORM_INPUT_CLASS, accountErrors, 'name')}
+              />
+              <FieldError message={fieldErrorMessage(accountErrors, 'name')} />
+            </div>
+            <div>
+              <label htmlFor="sales-account-phone" className="form-label">
+                {t('sales.phone')}
+                <RequiredMark />
+              </label>
+              <EthiopianPhoneField
+                id="sales-account-phone"
+                value={accountPhone}
+                onChange={setAccountPhone}
+                error={Boolean(accountErrors.phone)}
+              />
+              <FieldError message={fieldErrorMessage(accountErrors, 'phone')} />
+            </div>
+            <div>
+              <label htmlFor="sales-account-username" className="form-label">
+                {t('sales.username')}
+                <RequiredMark />
+              </label>
+              <input
+                id="sales-account-username"
+                value={accountUsername}
+                autoComplete="off"
+                onChange={(e) => setAccountUsername(e.target.value)}
+                className={inputClass(FORM_INPUT_CLASS, accountErrors, 'username')}
+              />
+              <FieldError message={fieldErrorMessage(accountErrors, 'username')} />
+            </div>
+            <div>
+              <label htmlFor="sales-account-password" className="form-label">
+                {t('sales.newPassword')}
+              </label>
+              <input
+                id="sales-account-password"
+                type="password"
+                autoComplete="new-password"
+                value={accountPassword}
+                onChange={(e) => setAccountPassword(e.target.value)}
+                className={inputClass(FORM_INPUT_CLASS, accountErrors, 'password')}
+              />
+              <p className="mt-1 text-xs text-app-muted">{t('sales.passwordOptional')}</p>
+              <FieldError message={fieldErrorMessage(accountErrors, 'password')} />
+            </div>
+            <div>
+              <label htmlFor="sales-account-confirm" className="form-label">
+                {t('sales.confirmPassword')}
+              </label>
+              <input
+                id="sales-account-confirm"
+                type="password"
+                autoComplete="new-password"
+                value={accountConfirm}
+                onChange={(e) => setAccountConfirm(e.target.value)}
+                className={inputClass(FORM_INPUT_CLASS, accountErrors, 'confirmPassword')}
+              />
+              <FieldError message={fieldErrorMessage(accountErrors, 'confirmPassword')} />
+            </div>
+            <div className="flex items-end">
+              <Button type="submit" disabled={savingAccount}>
+                {savingAccount ? t('sales.saving') : t('common.save')}
+              </Button>
+            </div>
+            <FieldError message={accountErrors.form} />
+          </form>
+        </Card>
+      ) : null}
+      {sales && (ratesMissing(detail) || editingRates) ? (
         <div className="mb-6 flex flex-wrap items-end gap-3">
           <div>
             <label htmlFor="sales-rate" className="form-label">
@@ -235,6 +417,16 @@ export default function AdminSalesDetail() {
           <Button type="button" onClick={saveRate} disabled={savingRate}>
             {savingRate ? t('sales.saving') : t('common.save')}
           </Button>
+        </div>
+      ) : sales ? (
+        <div className="mb-6">
+          <button
+            type="button"
+            className="text-sm font-medium text-app-muted hover:text-app-text"
+            onClick={() => setEditingRates(true)}
+          >
+            {t('sales.changePercents')}
+          </button>
         </div>
       ) : null}
       <Card className="overflow-hidden">

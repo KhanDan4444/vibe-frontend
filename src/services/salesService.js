@@ -25,6 +25,12 @@ export const createAdminSales = (apiFetch, payload) =>
 
 export const getAdminSalesDetail = (apiFetch, id) => apiFetch(`/admin/sales/${id}`);
 
+export const updateAdminSalesAccount = (apiFetch, id, payload) =>
+  apiFetch(`/admin/sales/${id}/account`, {
+    method: 'PATCH',
+    body: JSON.stringify(payload),
+  });
+
 export const updateAdminSalesPayout = (apiFetch, id, payload) =>
   apiFetch(`/admin/sales/${id}/payout`, {
     method: 'PATCH',

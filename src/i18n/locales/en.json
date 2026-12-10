@@ -1938,6 +1938,14 @@
     "username": "Username",
     "confirmPassword": "Confirm password",
     "addTitle": "Add sales",
+    "accountTitle": "Account",
+    "accountHelp": "Name, phone, and username. Leave the password blank to keep it.",
+    "newPassword": "New password",
+    "passwordOptional": "Leave blank to keep the current password.",
+    "changePercents": "Change percents",
+    "suspend": "Suspend",
+    "restore": "Restore",
+    "suspendedHint": "They cannot sign in. Their gyms and cuts stay.",
     "saving": "Saving…",
     "fieldRequired": "This field is required.",
     "usernameMin": "Username must be at least 3 characters.",
@@ -2165,6 +2173,18 @@
     "salesAdded": {
       "title": "Sales account created",
       "subtitle": "{{name}} can sign in. Signup {{signup}}%, renewal {{renewal}}%."
+    },
+    "salesAccount": {
+      "title": "Account saved",
+      "subtitle": "{{name}} is updated."
+    },
+    "salesSuspended": {
+      "title": "Suspended",
+      "subtitle": "{{name}} cannot sign in."
+    },
+    "salesRestored": {
+      "title": "Restored",
+      "subtitle": "{{name}} can sign in."
     },
     "gymRegisteredWithPayment": {
       "title": "Gym registered",

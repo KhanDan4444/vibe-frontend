@@ -1907,6 +1907,14 @@
     "username": "Maqaa fayyadamaa",
     "confirmPassword": "Jecha iccitii mirkaneessi",
     "addTitle": "Gurgurtaa dabaluu",
+    "accountTitle": "Akkaawuntii",
+    "accountHelp": "Maqaa, bilbila fi maqaa fayyadamaa. Jecha iccitii akka turutti dhiisuu yoo barbaadde duwwaa dhiisi.",
+    "newPassword": "Jecha iccitii haaraa",
+    "passwordOptional": "Kan amma jiru akka turuuf duwwaa dhiisi.",
+    "changePercents": "Dhibbeentaa jijjiiri",
+    "suspend": "Dhaabi",
+    "restore": "Deebisi",
+    "suspendedHint": "Seenuu hin danda'an. Jimmoonni fi qoodni isaanii ni hafa.",
     "saving": "Olkaa'aa jira…",
     "fieldRequired": "Dirreen kun barbaachisaadha.",
     "usernameMin": "Maqaan fayyadamaa yoo xiqqaate arfii 3 ta'uu qaba.",
@@ -2082,6 +2090,18 @@
     "salesAdded": {
       "title": "Akkaawuntiin gurgurtaa uumameera",
       "subtitle": "{{name}} seenuu danda'a. Galmee {{signup}}%, haaromsa {{renewal}}%."
+    },
+    "salesAccount": {
+      "title": "Akkaawuntiin kuufameera",
+      "subtitle": "{{name}} haaromfameera."
+    },
+    "salesSuspended": {
+      "title": "Dhaabameera",
+      "subtitle": "{{name}} seenuu hin danda'u."
+    },
+    "salesRestored": {
+      "title": "Deebi'eera",
+      "subtitle": "{{name}} seenuu danda'a."
     },
     "gymRegisteredWithPayment": {
       "title": "Jimii galmaa'eera",

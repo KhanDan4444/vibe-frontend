@@ -15,6 +15,9 @@ import EmptyState from '../../components/EmptyState';
 import ErrorRetryBanner from '../../components/ErrorRetryBanner';
 import SalesAccountModal from '../../components/SalesAccountModal';
 
+const EVEN_COLUMN = { width: `${100 / 6}%`, verticalAlign: 'top' };
+import StatusBadge from '../../components/StatusBadge';
+
 export default function AdminSales() {
   const { t } = useTranslation();
   const { apiFetch } = useAuth();
@@ -89,15 +92,23 @@ export default function AdminSales() {
           />
         ) : (
           <div className="overflow-x-auto">
-            <table className="admin-data-table min-w-[860px]">
+            <table className="admin-data-table min-w-[720px]">
+              <colgroup>
+                <col style={EVEN_COLUMN} />
+                <col style={EVEN_COLUMN} />
+                <col style={EVEN_COLUMN} />
+                <col style={EVEN_COLUMN} />
+                <col style={EVEN_COLUMN} />
+                <col style={EVEN_COLUMN} />
+              </colgroup>
               <thead>
                 <tr>
-                  <th>{t('sales.name')}</th>
-                  <th>{t('sales.phone')}</th>
-                  <th>{t('sales.username')}</th>
-                  <th className="text-right">{t('sales.gymCount')}</th>
-                  <th className="text-right">{t('sales.signupPercent')}</th>
-                  <th className="text-right">{t('sales.earned')}</th>
+                  <th style={EVEN_COLUMN}>{t('sales.name')}</th>
+                  <th style={EVEN_COLUMN}>{t('sales.phone')}</th>
+                  <th style={EVEN_COLUMN}>{t('sales.username')}</th>
+                  <th style={EVEN_COLUMN}>{t('sales.gymCount')}</th>
+                  <th style={EVEN_COLUMN}>{t('sales.signupPercent')}</th>
+                  <th style={EVEN_COLUMN}>{t('sales.earned')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -107,7 +118,7 @@ export default function AdminSales() {
                     className="cursor-pointer"
                     onClick={() => navigate(`/admin/sales/${row.id}`)}
                   >
-                    <td>
+                    <td style={EVEN_COLUMN}>
                       <Link
                         to={`/admin/sales/${row.id}`}
                         className="font-medium text-app-text-strong hover:underline"
@@ -115,11 +126,16 @@ export default function AdminSales() {
                       >
                         {row.name}
                       </Link>
+                      {row.is_active === false ? (
+                        <div className="mt-1">
+                          <StatusBadge status="suspended" />
+                        </div>
+                      ) : null}
                     </td>
-                    <td>{row.phone || '—'}</td>
-                    <td>{row.username}</td>
-                    <td className="text-right tabular-nums">{row.gym_count}</td>
-                    <td className="text-right tabular-nums">
+                    <td style={EVEN_COLUMN}>{row.phone || '—'}</td>
+                    <td style={EVEN_COLUMN}>{row.username}</td>
+                    <td className="tabular-nums" style={EVEN_COLUMN}>{row.gym_count}</td>
+                    <td className="tabular-nums" style={EVEN_COLUMN}>
                       <div>{row.commission_percent == null ? '—' : `${Number(row.commission_percent)}%`}</div>
                       <div className="text-xs text-app-muted">
                         {row.monthly_commission_percent == null
@@ -127,7 +143,7 @@ export default function AdminSales() {
                           : `${Number(row.monthly_commission_percent)}% ${t('sales.renewalPercent')}`}
                       </div>
                     </td>
-                    <td className="text-right tabular-nums">{formatMoney(Number(row.commission || 0))}</td>
+                    <td className="tabular-nums" style={EVEN_COLUMN}>{formatMoney(Number(row.commission || 0))}</td>
                   </tr>
                 ))}
               </tbody>
