@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Banknote, Building2, DollarSign, Wallet } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../context/AuthContext';
@@ -44,6 +44,8 @@ function rateHint(detail, t, kind) {
 export default function AdminSalesDetail() {
   const { t } = useTranslation();
   const { id } = useParams();
+  const location = useLocation();
+  const navigate = useNavigate();
   const { apiFetch } = useAuth();
   const { showFlash } = useFlash();
   const [detail, setDetail] = useState(null);
@@ -84,6 +86,12 @@ export default function AdminSalesDetail() {
   useEffect(() => {
     void load();
   }, [load]);
+
+  useEffect(() => {
+    if (!location.state?.editAccount) return;
+    setEditingAccount(true);
+    navigate(location.pathname, { replace: true, state: null });
+  }, [location.state, location.pathname, navigate]);
 
   useEffect(() => {
     const current = detail?.sales?.commission_percent;

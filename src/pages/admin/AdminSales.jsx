@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Users } from 'lucide-react';
+import { Edit, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../context/AuthContext';
 import { useFlash } from '../../context/FlashContext';
@@ -17,6 +17,7 @@ import SalesAccountModal from '../../components/SalesAccountModal';
 
 const EVEN_COLUMN = { width: `${100 / 6}%`, verticalAlign: 'top' };
 import StatusBadge from '../../components/StatusBadge';
+import { iconActionIdle } from '../../utils/surfaceClasses';
 
 export default function AdminSales() {
   const { t } = useTranslation();
@@ -119,13 +120,27 @@ export default function AdminSales() {
                     onClick={() => navigate(`/admin/sales/${row.id}`)}
                   >
                     <td style={EVEN_COLUMN}>
-                      <Link
-                        to={`/admin/sales/${row.id}`}
-                        className="font-medium text-app-text-strong hover:underline"
-                        onClick={(event) => event.stopPropagation()}
-                      >
-                        {row.name}
-                      </Link>
+                      <div className="flex items-center gap-1">
+                        <Link
+                          to={`/admin/sales/${row.id}`}
+                          className="font-medium text-app-text-strong hover:underline"
+                          onClick={(event) => event.stopPropagation()}
+                        >
+                          {row.name}
+                        </Link>
+                        <button
+                          type="button"
+                          className={`${iconActionIdle} h-7 w-7 shrink-0`}
+                          title={t('sales.editAccount')}
+                          aria-label={t('sales.editAccount')}
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            navigate(`/admin/sales/${row.id}`, { state: { editAccount: true } });
+                          }}
+                        >
+                          <Edit className="h-4 w-4" />
+                        </button>
+                      </div>
                       {row.is_active === false ? (
                         <div className="mt-1">
                           <StatusBadge status="suspended" />
