@@ -102,7 +102,7 @@ export default function SalesGymTable({ gyms, onPayout, savingPayout }) {
         </p>
       ) : (
         <div className="overflow-x-auto">
-          <table className="admin-data-table min-w-[1320px]">
+          <table className="admin-data-table min-w-[1180px]">
             <thead>
               <tr>
                 <th>{t('table.gym')}</th>
@@ -115,10 +115,6 @@ export default function SalesGymTable({ gyms, onPayout, savingPayout }) {
                 <th className="text-right">{t('sales.paidToNiku')}</th>
                 <th className="text-right">{t('sales.firstPayment')}</th>
                 <th className="text-right">{t('sales.monthly')}</th>
-                <th>
-                  <div>{t('sales.payout')}</div>
-                  <div className="text-xs font-normal text-app-muted">{t('sales.payoutToSales')}</div>
-                </th>
               </tr>
             </thead>
             <tbody>
@@ -145,27 +141,29 @@ export default function SalesGymTable({ gyms, onPayout, savingPayout }) {
                   <td>{formatDisplayDate(gym.end_date)}</td>
                   <td>{formatDisplayDate(gym.created_at)}</td>
                   <td className="text-right tabular-nums">{formatMoney(Number(gym.first_payment || 0))}</td>
-                  <td className="text-right tabular-nums">{formatMoney(Number(gym.first_commission || 0))}</td>
-                  <td className="text-right tabular-nums">{formatMoney(Number(gym.monthly_commission || 0))}</td>
-                  <td>
-                    {gym.first_payout_status || gym.later_payout_status ? (
-                      <div className="flex flex-col items-start gap-1">
+                  <td className="text-right">
+                    <div className="tabular-nums">{formatMoney(Number(gym.first_commission || 0))}</div>
+                    {gym.first_payout_status ? (
+                      <div className="mt-1 flex justify-end">
                         <PayoutStatus
                           status={gym.first_payout_status}
-                          label={t('sales.payoutSignup')}
                           disabled={savingPayout === `${gym.id}:signup`}
                           onToggle={onPayout ? () => onPayout(gym, 'signup') : undefined}
                         />
+                      </div>
+                    ) : null}
+                  </td>
+                  <td className="text-right">
+                    <div className="tabular-nums">{formatMoney(Number(gym.monthly_commission || 0))}</div>
+                    {gym.later_payout_status ? (
+                      <div className="mt-1 flex justify-end">
                         <PayoutStatus
                           status={gym.later_payout_status}
-                          label={t('sales.payoutRenewal')}
                           disabled={savingPayout === `${gym.id}:renewal`}
                           onToggle={onPayout ? () => onPayout(gym, 'renewal') : undefined}
                         />
                       </div>
-                    ) : (
-                      '—'
-                    )}
+                    ) : null}
                   </td>
                 </tr>
               ))}

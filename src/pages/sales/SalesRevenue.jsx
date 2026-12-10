@@ -243,10 +243,6 @@ export default function SalesRevenue() {
                       <th className="text-right">
                         {periodMode ? t('sales.monthly') : t('sales.nextRenewal')}
                       </th>
-                      <th>
-                        <div>{t('sales.payout')}</div>
-                        <div className="text-xs font-normal text-app-muted">{t('sales.payoutToSales')}</div>
-                      </th>
                     </tr>
                   </thead>
                   <tbody>
@@ -268,19 +264,23 @@ export default function SalesRevenue() {
                           </td>
                           <td>{gym.city || '—'}</td>
                           <td className="text-right tabular-nums">{formatMoney(paid)}</td>
-                          <td className="text-right tabular-nums">{formatMoney(Number(signup || 0))}</td>
-                          <td className="text-right tabular-nums">
-                            {!periodMode && third == null ? '—' : formatMoney(Number(third || 0))}
-                          </td>
-                          <td>
-                            {signupPayout || renewalPayout ? (
-                              <div className="flex flex-col items-start gap-1">
-                                <PayoutStatus status={signupPayout} label={t('sales.payoutSignup')} />
-                                <PayoutStatus status={renewalPayout} label={t('sales.payoutRenewal')} />
+                          <td className="text-right">
+                            <div className="tabular-nums">{formatMoney(Number(signup || 0))}</div>
+                            {signupPayout ? (
+                              <div className="mt-1 flex justify-end">
+                                <PayoutStatus status={signupPayout} />
                               </div>
-                            ) : (
-                              '—'
-                            )}
+                            ) : null}
+                          </td>
+                          <td className="text-right">
+                            <div className="tabular-nums">
+                              {!periodMode && third == null ? '—' : formatMoney(Number(third || 0))}
+                            </div>
+                            {periodMode && renewalPayout ? (
+                              <div className="mt-1 flex justify-end">
+                                <PayoutStatus status={renewalPayout} />
+                              </div>
+                            ) : null}
                           </td>
                         </tr>
                       );
