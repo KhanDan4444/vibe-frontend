@@ -20,6 +20,7 @@ import ToolbarPicker from '../../components/ToolbarPicker';
 import { DateField } from '../../components/DateField';
 
 const SALES_PERIODS = [{ id: 'all_time', labelKey: 'period.allTime' }, ...PERIOD_PRESETS];
+const EVEN_COLUMN = { width: '20%', verticalAlign: 'top' };
 
 function ratesMissing(summary) {
   return summary?.commissionPercent == null || summary?.monthlyCommissionPercent == null;
@@ -228,19 +229,26 @@ export default function SalesRevenue() {
               <p className="p-6 text-sm text-app-muted">{t('sales.noMatch')}</p>
             ) : (
               <div className="overflow-x-auto">
-                <table className="admin-data-table min-w-[860px]">
+                <table className="admin-data-table min-w-[720px]">
+                  <colgroup>
+                    <col style={EVEN_COLUMN} />
+                    <col style={EVEN_COLUMN} />
+                    <col style={EVEN_COLUMN} />
+                    <col style={EVEN_COLUMN} />
+                    <col style={EVEN_COLUMN} />
+                  </colgroup>
                   <thead>
                     <tr>
-                      <th>{t('table.gym')}</th>
-                      <th>{t('sales.city')}</th>
-                      <th className="text-right">
+                      <th style={EVEN_COLUMN}>{t('table.gym')}</th>
+                      <th style={EVEN_COLUMN}>{t('sales.city')}</th>
+                      <th style={EVEN_COLUMN}>
                         <div>{t('sales.paidToNiku')}</div>
                         {periodMode ? null : (
                           <div className="text-xs font-normal text-app-muted">{t('sales.firstLicensePayment')}</div>
                         )}
                       </th>
-                      <th className="text-right">{t('sales.firstPayment')}</th>
-                      <th className="text-right">
+                      <th style={EVEN_COLUMN}>{t('sales.firstPayment')}</th>
+                      <th style={EVEN_COLUMN}>
                         {periodMode ? t('sales.monthly') : t('sales.nextRenewal')}
                       </th>
                     </tr>
@@ -256,28 +264,28 @@ export default function SalesRevenue() {
                       const renewalPayout = periodMode ? gym.later_payout_in_period : gym.later_payout_status;
                       return (
                         <tr key={gym.id}>
-                          <td>
+                          <td style={EVEN_COLUMN}>
                             <div className="font-medium text-app-text-strong">{gym.name}</div>
                             {gym.owner_name ? (
                               <div className="text-xs text-app-muted">{gym.owner_name}</div>
                             ) : null}
                           </td>
-                          <td>{gym.city || '—'}</td>
-                          <td className="text-right tabular-nums">{formatMoney(paid)}</td>
-                          <td className="text-right">
+                          <td style={EVEN_COLUMN}>{gym.city || '—'}</td>
+                          <td className="tabular-nums" style={EVEN_COLUMN}>{formatMoney(paid)}</td>
+                          <td style={EVEN_COLUMN}>
                             <div className="tabular-nums">{formatMoney(Number(signup || 0))}</div>
                             {signupPayout ? (
-                              <div className="mt-1 flex justify-end">
+                              <div className="mt-1 flex">
                                 <PayoutStatus status={signupPayout} />
                               </div>
                             ) : null}
                           </td>
-                          <td className="text-right">
+                          <td style={EVEN_COLUMN}>
                             <div className="tabular-nums">
                               {!periodMode && third == null ? '—' : formatMoney(Number(third || 0))}
                             </div>
                             {periodMode && renewalPayout ? (
-                              <div className="mt-1 flex justify-end">
+                              <div className="mt-1 flex">
                                 <PayoutStatus status={renewalPayout} />
                               </div>
                             ) : null}

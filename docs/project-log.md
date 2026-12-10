@@ -1445,4 +1445,15 @@ Filter selected = soft or solid accent (green/teal OK). Sheets radius top 22. Of
 
 ---
 
+### 2026-12-10 — Revenue columns are even
+
+- **Asked:** Keep the revenue cards. Make the table columns even.
+- **Decided / why:** The five columns share the row in equal fifths. Gym, city, what the gym paid Niku, the signup cut, and the renewal cut start on the same line. Pending stays under the signup cut.
+- **Shipped:** web `SalesRevenue.jsx`.
+- **Styles / customs:** revenue table columns stay equal.
+- **Do-not-regress:** the revenue table columns stay five equal shares.
+- **Follow-ups:** needs a web deploy.
+
+---
+
 *Append new sessions below. Do not edit older entries except factual typo fixes.*
