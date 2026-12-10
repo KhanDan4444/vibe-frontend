@@ -1897,6 +1897,7 @@
     "confirmPassword": "የይለፍ ቃል ያረጋግጡ",
     "addTitle": "ሽያጭ ጨምር",
     "accountTitle": "መለያ",
+    "editAccount": "መለያ አርም",
     "accountHelp": "ስም፣ ስልክ እና የተጠቃሚ ስም። የይለፍ ቃሉ እንዳለ እንዲቆይ ባዶ ይተውት።",
     "newPassword": "አዲስ የይለፍ ቃል",
     "passwordOptional": "አሁን ያለውን ለመጠበቅ ባዶ ይተውት።",

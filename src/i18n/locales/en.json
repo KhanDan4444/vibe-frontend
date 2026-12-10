@@ -1939,6 +1939,7 @@
     "confirmPassword": "Confirm password",
     "addTitle": "Add sales",
     "accountTitle": "Account",
+    "editAccount": "Edit account",
     "accountHelp": "Name, phone, and username. Leave the password blank to keep it.",
     "newPassword": "New password",
     "passwordOptional": "Leave blank to keep the current password.",

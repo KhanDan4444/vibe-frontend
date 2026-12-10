@@ -55,6 +55,7 @@ export default function AdminSalesDetail() {
   const [monthlyError, setMonthlyError] = useState('');
   const [savingRate, setSavingRate] = useState(false);
   const [editingRates, setEditingRates] = useState(false);
+  const [editingAccount, setEditingAccount] = useState(false);
   const [savingPayout, setSavingPayout] = useState('');
   const [accountName, setAccountName] = useState('');
   const [accountPhone, setAccountPhone] = useState('');
@@ -149,6 +150,7 @@ export default function AdminSalesDetail() {
       const data = await parseApiResponse(res);
       if (!res.ok) throw new Error(data.error || t('sales.saveFailed'));
       showFlash(flashFromKey(t, 'salesAccount', { subtitleParams: { name: accountName.trim() } }));
+      setEditingAccount(false);
       await load();
     } catch (err) {
       setAccountErrors({ form: err.message });
@@ -285,7 +287,7 @@ export default function AdminSalesDetail() {
           />
         </div>
       ) : null}
-      {sales ? (
+      {sales && editingAccount ? (
         <Card className="mb-6 p-4 sm:p-5">
           <div className="mb-4 flex flex-wrap items-center gap-2">
             <h2 className="text-base font-semibold text-app-text-strong">{t('sales.accountTitle')}</h2>
@@ -418,15 +420,28 @@ export default function AdminSalesDetail() {
             {savingRate ? t('sales.saving') : t('common.save')}
           </Button>
         </div>
-      ) : sales ? (
-        <div className="mb-6">
-          <button
-            type="button"
-            className="text-sm font-medium text-app-muted hover:text-app-text"
-            onClick={() => setEditingRates(true)}
-          >
-            {t('sales.changePercents')}
-          </button>
+      ) : null}
+      {sales && (!editingAccount || !(ratesMissing(detail) || editingRates)) ? (
+        <div className="mb-6 flex flex-wrap items-center gap-4">
+          {editingAccount ? null : (
+            <button
+              type="button"
+              className="text-sm font-medium text-app-muted hover:text-app-text"
+              onClick={() => setEditingAccount(true)}
+            >
+              {t('sales.editAccount')}
+            </button>
+          )}
+          {sales.is_active === false ? <StatusBadge status="suspended" /> : null}
+          {ratesMissing(detail) || editingRates ? null : (
+            <button
+              type="button"
+              className="text-sm font-medium text-app-muted hover:text-app-text"
+              onClick={() => setEditingRates(true)}
+            >
+              {t('sales.changePercents')}
+            </button>
+          )}
         </div>
       ) : null}
       <Card className="overflow-hidden">
