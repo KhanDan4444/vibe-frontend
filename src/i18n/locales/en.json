@@ -1959,6 +1959,11 @@
     "adminEmptyBody": "Add a sales person so they can register gyms.",
     "adminDetailEmpty": "This sales person has not registered a gym yet.",
     "backToSales": "Back to sales",
+    "backToGyms": "Back",
+    "paymentHistory": "Payment history",
+    "paymentHistoryHelp": "Each license payment to Niku, and the cut from it.",
+    "noPayments": "No license payments yet.",
+    "cut": "Cut",
     "detailSubtitle_one": "{{count}} gym · {{commission}}",
     "detailSubtitle_other": "{{count}} gyms · {{commission}}"
   },

@@ -1928,6 +1928,11 @@
     "adminEmptyBody": "Jimiilee akka galmeessan nama gurgurtaa dabali.",
     "adminDetailEmpty": "Namni gurgurtaa kun ammatti jimii hin galmeessine.",
     "backToSales": "Gara gurgurtaatti deebi'i",
+    "backToGyms": "Duubatti",
+    "paymentHistory": "Seenaa kaffaltii",
+    "paymentHistoryHelp": "Kaffaltii hayyamaa Niku tokkoon tokkoon, fi qoodni isaa.",
+    "noPayments": "Ammatti kaffaltiin hayyamaa hin jiru.",
+    "cut": "Qooda",
     "detailSubtitle_one": "Jimii {{count}} · {{commission}}",
     "detailSubtitle_other": "Jimiilee {{count}} · {{commission}}"
   },

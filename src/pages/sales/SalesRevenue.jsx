@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Banknote, DollarSign, Wallet } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../context/AuthContext';
@@ -37,6 +38,7 @@ function rateHint(summary, t, kind) {
 
 export default function SalesRevenue() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const { apiFetch } = useAuth();
   const [summary, setSummary] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -263,7 +265,11 @@ export default function SalesRevenue() {
                       const signupPayout = periodMode ? gym.first_payout_in_period : gym.first_payout_status;
                       const renewalPayout = periodMode ? gym.later_payout_in_period : gym.later_payout_status;
                       return (
-                        <tr key={gym.id}>
+                        <tr
+                          key={gym.id}
+                          className="cursor-pointer"
+                          onClick={() => navigate(`/sales/gyms/${gym.id}`, { state: { back: '/sales/revenue' } })}
+                        >
                           <td style={EVEN_COLUMN}>
                             <div className="font-medium text-app-text-strong">{gym.name}</div>
                             {gym.owner_name ? (

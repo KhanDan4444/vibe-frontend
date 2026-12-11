@@ -130,7 +130,10 @@ export default function SalesDashboard() {
             }
           />
         ) : (
-          <SalesGymTable gyms={gyms} />
+          <SalesGymTable
+            gyms={gyms}
+            onOpen={(gym) => navigate(`/sales/gyms/${gym.id}`, { state: { back: '/sales' } })}
+          />
         )}
       </Card>
     </div>

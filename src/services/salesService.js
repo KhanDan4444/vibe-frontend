@@ -25,6 +25,18 @@ export const createAdminSales = (apiFetch, payload) =>
 
 export const getAdminSalesDetail = (apiFetch, id) => apiFetch(`/admin/sales/${id}`);
 
+export const getSalesGymPayments = (apiFetch, gymId) =>
+  apiFetch(`/sales/gyms/${gymId}/payments`);
+
+export const getAdminSalesGymPayments = (apiFetch, salesId, gymId) =>
+  apiFetch(`/admin/sales/${salesId}/gyms/${gymId}/payments`);
+
+export const updateAdminSalesPaymentStatus = (apiFetch, salesId, gymId, paymentId, status) =>
+  apiFetch(`/admin/sales/${salesId}/gyms/${gymId}/payments/${paymentId}`, {
+    method: 'PATCH',
+    body: JSON.stringify({ status }),
+  });
+
 export const updateAdminSalesAccount = (apiFetch, id, payload) =>
   apiFetch(`/admin/sales/${id}/account`, {
     method: 'PATCH',

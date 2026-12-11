@@ -1917,6 +1917,11 @@
     "adminEmptyBody": "ጂሞችን እንዲመዘግቡ የሽያጭ ሰው ይጨምሩ።",
     "adminDetailEmpty": "ይህ የሽያጭ ሰው እስካሁን ጂም አልመዘገበም።",
     "backToSales": "ወደ ሽያጭ ተመለስ",
+    "backToGyms": "ተመለስ",
+    "paymentHistory": "የክፍያ ታሪክ",
+    "paymentHistoryHelp": "ንቁ የተከፈለው እያንዳንዱ የፍቃድ ክፍያ እና ድርሻው።",
+    "noPayments": "እስካሁን የፍቃድ ክፍያ የለም።",
+    "cut": "ድርሻ",
     "detailSubtitle_one": "{{count}} ጂም · {{commission}}",
     "detailSubtitle_other": "{{count}} ጂሞች · {{commission}}"
   },

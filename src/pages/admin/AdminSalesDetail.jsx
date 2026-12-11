@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Banknote, Building2, DollarSign, Wallet } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../context/AuthContext';
@@ -44,6 +44,7 @@ function rateHint(detail, t, kind) {
 export default function AdminSalesDetail() {
   const { t } = useTranslation();
   const { id } = useParams();
+  const navigate = useNavigate();
   const { apiFetch } = useAuth();
   const { showFlash } = useFlash();
   const [detail, setDetail] = useState(null);
@@ -450,7 +451,12 @@ export default function AdminSalesDetail() {
         ) : gyms.length === 0 ? (
           <EmptyState icon={Building2} title={t('sales.emptyTitle')} body={t('sales.adminDetailEmpty')} />
         ) : (
-          <SalesGymTable gyms={gyms} onPayout={markPayout} savingPayout={savingPayout} />
+          <SalesGymTable
+            gyms={gyms}
+            onPayout={markPayout}
+            savingPayout={savingPayout}
+            onOpen={(gym) => navigate(`/admin/sales/${id}/gyms/${gym.id}`)}
+          />
         )}
       </Card>
     </div>

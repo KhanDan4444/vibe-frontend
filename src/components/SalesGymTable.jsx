@@ -14,7 +14,7 @@ function statusLabel(gym, t) {
   return t('status.expired');
 }
 
-export default function SalesGymTable({ gyms, onPayout, savingPayout }) {
+export default function SalesGymTable({ gyms, onPayout, savingPayout, onOpen }) {
   const { t } = useTranslation();
   const [query, setQuery] = useState('');
   const [bucket, setBucket] = useState('all');
@@ -119,14 +119,18 @@ export default function SalesGymTable({ gyms, onPayout, savingPayout }) {
             </thead>
             <tbody>
               {visible.map((gym) => (
-                <tr key={gym.id}>
+                <tr
+                  key={gym.id}
+                  className={onOpen ? 'cursor-pointer' : undefined}
+                  onClick={onOpen ? () => onOpen(gym) : undefined}
+                >
                   <td>
                     <div className="font-medium text-app-text-strong">{gym.name}</div>
                     {gym.owner_name ? (
                       <div className="text-xs text-app-muted">{gym.owner_name}</div>
                     ) : null}
                   </td>
-                  <td>
+                  <td onClick={(event) => event.stopPropagation()}>
                     {gym.phone ? (
                       <a href={`tel:${gym.phone}`} className="text-app-text hover:underline">
                         {gym.phone}
@@ -144,7 +148,7 @@ export default function SalesGymTable({ gyms, onPayout, savingPayout }) {
                   <td className="text-right">
                     <div className="tabular-nums">{formatMoney(Number(gym.first_commission || 0))}</div>
                     {gym.first_payout_status ? (
-                      <div className="mt-1 flex justify-end">
+                      <div className="mt-1 flex justify-end" onClick={(event) => event.stopPropagation()}>
                         <PayoutStatus
                           status={gym.first_payout_status}
                           disabled={savingPayout === `${gym.id}:signup`}
@@ -156,7 +160,7 @@ export default function SalesGymTable({ gyms, onPayout, savingPayout }) {
                   <td className="text-right">
                     <div className="tabular-nums">{formatMoney(Number(gym.monthly_commission || 0))}</div>
                     {gym.later_payout_status ? (
-                      <div className="mt-1 flex justify-end">
+                      <div className="mt-1 flex justify-end" onClick={(event) => event.stopPropagation()}>
                         <PayoutStatus
                           status={gym.later_payout_status}
                           disabled={savingPayout === `${gym.id}:renewal`}
